@@ -100,8 +100,11 @@ function startForm(form: HTMLFormElement): void {
   const drop = find('[data-upload]');
   const list = find('[data-file-list]');
   const choices = find('[data-choices]');
+  const wait = find('[data-wait]');
   const fields = [...form.querySelectorAll<Field>('.field > input, .field > select, .field > textarea')];
   const label = button.textContent!;
+  const answer = (name: string) => fields.find((field) => field.name === name)?.value.trim() || '';
+  const wanted = () => [...choices.querySelectorAll<HTMLInputElement>(':checked')].map((choice) => choice.value).join(', ');
   let files: File[] = [];
   let pass: Promise<Pass> | null = null;
   let sending = false;
@@ -188,14 +191,14 @@ function startForm(form: HTMLFormElement): void {
     sending = Boolean(text);
     button.setAttribute('aria-disabled', String(sending));
     button.textContent = text || label;
+    wait.textContent = sending ? 'Sending your request to JSM. Please keep this page open.' : '';
   }
 
   // The request as an email, for a network that blocks the form.
   function emailLink(): string {
     const rows = fields.filter((field) => field.value.trim()).map((field) => `${form.querySelector(`label[for="${field.id}"]`)!.textContent!.replace(/[ *?]+$/, '')}: ${field.value.trim()}`);
-    const wanted = [...choices.querySelectorAll<HTMLInputElement>(':checked')].map((choice) => choice.value).join(', ');
-    const company = fields.find((field) => field.name === 'company')!.value.trim();
-    let body = [`Needs: ${wanted}`, ...rows, ...(files.length ? ['', `Please attach: ${files.map((file) => file.name).join(', ')}`] : [])].join('\n')
+    const company = answer('company');
+    let body = [`Needs: ${wanted()}`, ...rows, ...(files.length ? ['', `Please attach: ${files.map((file) => file.name).join(', ')}`] : [])].join('\n')
       .replace(/[\ud800-\udfff]/g, ''); // half an emoji would break the link
     while (encodeURIComponent(body).length > 1700) body = body.slice(0, -20); // Outlook on Windows ignores longer ones
     return `?subject=${encodeURIComponent(`Service request${company ? ` from ${company}` : ''}`)}&body=${encodeURIComponent(body)}`;
@@ -219,7 +222,7 @@ function startForm(form: HTMLFormElement): void {
     let reply: Reply;
     try {
       reply = await post(`${form.action}/request?${query}`, body, (share) => {
-        if (files.length) button.textContent = share < 1 ? `Sending ${Math.round(share * 100)}%` : 'Finishing…';
+        if (files.length) button.textContent = share < 1 ? `Sending ${Math.round(share * 100)}%` : 'Almost done…';
       });
     } catch (error) {
       // A dropped connection. The same ticket is safe to send twice: it is only delivered once.
@@ -233,15 +236,29 @@ function startForm(form: HTMLFormElement): void {
     return deliver(tries - 1);
   }
 
+  // What was sent, for the confirmation page. It stays in this browser tab and is gone when the tab closes.
+  function keepReceipt(): void {
+    const size = answer('square_footage');
+    try {
+      sessionStorage.setItem('jsm-receipt', JSON.stringify({
+        sent: new Date().toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
+        company: answer('company'),
+        needs: `${wanted()}\n${[size && `${size} sq ft`, answer('frequency')].filter(Boolean).join(', ')}`,
+        files: files.map((file) => file.name).join('\n'),
+        contact: `${answer('email')}\n${answer('phone')}`,
+      }));
+    } catch { /* storage is off; the confirmation page works without it */ }
+  }
+
   function finish(missing: string[]): void {
     pass = null;
-    if (!missing.length) { location.assign('/thank-you/'); return; }
+    if (!missing.length) { keepReceipt(); location.assign('/thank-you/'); return; }
     const done = document.createElement('div');
     done.className = 'form-problem';
     done.setAttribute('role', 'alert');
     done.tabIndex = -1;
     const email = find<HTMLAnchorElement>('[data-problem-email]').href.split('?')[0];
-    done.innerHTML = '<p>We have your request, but not everything came through.</p><p>Please email <span></span> to <a></a>.</p>';
+    done.innerHTML = '<p>Your request has been sent, but not every file came through.</p><p>Please email <span></span> to <a></a>.</p>';
     done.querySelector('span')!.textContent = missing.join(', ');
     Object.assign(done.querySelector('a')!, { href: email, textContent: email.replace('mailto:', '') });
     form.replaceChildren(done);

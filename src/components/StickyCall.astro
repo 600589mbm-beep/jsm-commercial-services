@@ -1,7 +1,8 @@
 ---
 // Phones only: call and walkthrough stay in reach at the bottom of the screen.
 // The bar steps aside while the page already shows the same thing: its opening
-// walkthrough button, a form, the closing contact band or the footer.
+// walkthrough button, a form, the closing contact band or the footer. It also stays away
+// from the confirmation page (data-no-call-bar), where the visitor has just sent a request.
 import { BUSINESS, url } from '../config';
 ---
 
@@ -47,7 +48,7 @@ import { BUSINESS, url } from '../config';
     if (!bar || !main) return;
     const covered = [
       main.querySelector('.btn-primary'),
-      ...main.querySelectorAll('form'),
+      ...main.querySelectorAll('form, [data-no-call-bar]'),
       ...document.querySelectorAll('.band-blue, .site-footer'),
     ].filter((element): element is Element => element !== null);
     const onScreen = new Set<Element>();
