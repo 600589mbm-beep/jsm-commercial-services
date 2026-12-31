@@ -1,6 +1,8 @@
-// Browser regression tests. All external requests are blocked; form POST is mocked.
-// Synthetic values only. This does NOT verify production receiver storage/email.
+// Browser regression tests. All external requests are blocked and the form receiver is mocked.
+// Synthetic values only. The receiver has its own tests: worker/jsm-request.test.js in the
+// DakotaValleyHaul-Rebuild repository.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
@@ -54,69 +56,85 @@ try{
     for(const link of new Set(links)){const pathname=new URL(link,origin).pathname;const file=resolve(root,'.'+pathname+(pathname.endsWith('/')?'index.html':''));check(`${route} internal link ${pathname}`,existsSync(file));}
   }
   check('SEO landing page is in core XML sitemap',readFileSync('dist/sitemap-core.xml','utf8').includes('https://jsmcommercialservice.com/commercial-cleaning-twin-cities/'));
-  await page.goto(origin+'/quote/');
-  await page.locator('form[data-ready="true"]').waitFor();
-  const field=name=>page.locator(`form[data-walkthrough] [name="${name}"]`);
-  const next=page.locator('[data-next]');
-  await next.click();check('Required building fields block advancement',await page.locator('[data-step="0"]').isVisible() && await page.locator('.form-errors').isVisible());
-  await field('facility_type').selectOption('Other');
-  await field('building_name').fill('QA Example Building');
-  await field('building_address').fill('100 Test Street');
-  await field('city_zip').fill('Example City, MN 55124');
-  await next.click();check('Other building type requires description',await field('building_description').getAttribute('aria-invalid')==='true');
-  await field('facility_type').selectOption('Office / Professional building');
-  await field('square_footage').fill('12500');
-  await field('building_description').fill('Synthetic QA office building. Not a customer request.');
-  await next.click();check('Building step advances',await page.locator('[data-step="1"]').isVisible());
-  await field('frequency').selectOption('3 days per week');
-  await page.locator('[name="cleaning_days"][value="Monday"]').locator('..').click();
-  await next.click();check('Cleaning day mismatch is rejected',await page.locator('[data-step="1"]').isVisible() && await page.locator('.form-errors').isVisible());
-  for(const day of ['Wednesday','Friday']) await page.locator(`[name="cleaning_days"][value="${day}"]`).locator('..').click();
-  await field('current_challenge').fill('QA TEST ONLY — no production delivery.');
-  await next.click();check('Matching cleaning frequency advances',await page.locator('[data-step="2"]').isVisible());
-  const today=await field('walkthrough_date').getAttribute('min');
-  check('Date minimum generated dynamically',/^\d{4}-\d{2}-\d{2}$/.test(today));
-  await field('walkthrough_date').fill('2000-01-01');
-  await field('walkthrough_time').selectOption('Morning: 9 AM–12 PM Central');
-  await next.click();check('Past date is rejected',await page.locator('[data-step="2"]').isVisible() && await field('walkthrough_date').getAttribute('aria-invalid')==='true');
-  await field('walkthrough_date').fill(today);
-  await field('document_url').fill('http://example.invalid/rfp');
-  await next.click();check('Non-HTTPS RFP link is rejected',await field('document_url').getAttribute('aria-invalid')==='true');
-  await field('document_url').fill('https://example.invalid/rfp');
-  await field('rfp_notes').fill('Synthetic test scope. Three days per week.');
-  await field('document_delivery').selectOption('Link included above');
-  await next.click();check('Visit and RFP step advances',await page.locator('[data-step="3"]').isVisible());
-  check('Review displays requested frequency',(await page.locator('[data-review]').innerText()).includes('3 days per week'));
-  await page.locator('[data-submit]').click();check('Required contact details block submit',await page.locator('.form-errors').isVisible());
-  await field('name').fill('QA Example');await field('company').fill('QA Only');await field('email').fill('qa@example.invalid');await field('phone').fill('2025550100');await field('contact_permission').check();
-  let submitted=null;
-  await page.route('**/jsm',async route=>{if(route.request().method()==='POST'){submitted=new URLSearchParams(route.request().postData());await route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Mock submission only</title><h1>TEST: not sent to JSM</h1>'});}else await route.abort();});
-  // Wait to land on the mocked reply: the page can already be idle before the form posts.
-  const landed=()=>page.waitForURL('**/jsm');
-  await Promise.all([landed(),page.locator('[data-submit]').click()]);
-  check('Native POST includes exact weekly count',submitted?.get('frequency')==='3 days per week');
-  check('Native POST retains all weekdays',submitted?.getAll('cleaning_days').length===3);
-  check('Native POST includes building address',submitted?.get('building_address')==='100 Test Street');
-  check('Native POST includes walkthrough and timezone',submitted?.get('walkthrough_date')===today && submitted?.get('walkthrough_timezone')==='America/Chicago');
-  check('Native POST includes RFP link and notes',submitted?.get('document_url')==='https://example.invalid/rfp' && submitted?.get('rfp_notes').includes('Synthetic'));
-  check('Legacy notes field remains populated',submitted?.get('current_challenge').includes('QA TEST'));
-  for (const route of ['/quote/','/contact/']) {
-    await page.goto(origin+route);
-    const quick = page.locator('form[data-quick-inquiry]');
-    check(`${route} quick inquiry requires only contact and service area`,await quick.locator('[required]').count()===3);
-    submitted = null;
-    await quick.locator('button[type="submit"]').click();
-    check(`${route} empty quick inquiry blocks submission`,submitted===null && await quick.locator('[name="name"]').evaluate(input=>!input.validity.valid));
-    await quick.locator('[name="name"]').fill('QA Callback Example');
-    await quick.locator('[name="phone"]').fill('2025550100');
-    await quick.locator('[name="city_zip"]').fill('Apple Valley, MN');
-    await Promise.all([landed(),quick.locator('button[type="submit"]').click()]);
-    check(`${route} quick inquiry posts contact details`,submitted?.get('name')==='QA Callback Example' && submitted?.get('phone')==='2025550100');
-    check(`${route} quick inquiry retains receiver routing`,submitted?.get('form_type')==='cleaning' && submitted?.get('request_type')==='callback-quote' && submitted?.get('_next')==='https://jsmcommercialservice.com/thank-you/');
-    check(`${route} receiver-required fields are populated`,['name','phone','city_zip','facility_type','frequency'].every(name=>submitted?.get(name)));
-    check(`${route} optional email can be omitted`,submitted?.get('email')==='');
+  // ---- Request forms
+  const received=[];let answerWith=null;
+  const headers={'Access-Control-Allow-Origin':origin};
+  await page.route('**/jsm/start',route=>route.fulfill({json:{ticket:'qa-ticket',bits:8,wait:0},headers}));
+  await page.route('**/jsm/request?**',async route=>{
+    const request=route.request();const {searchParams}=new URL(request.url());
+    const form=await new Response(request.postDataBuffer(),{headers:{'content-type':request.headers()['content-type']}}).formData();
+    const solved=createHash('sha256').update(`${searchParams.get('ticket')}:${searchParams.get('answer')}`).digest()[0]===0;
+    received.push({form,solved});
+    await route.fulfill({json:answerWith ?? {success:true,missing:[]},headers});
+  });
+  const field=name=>page.locator(`form[data-request-form] [name="${name}"]`);
+  const note=name=>page.locator(`#request-${name}-note`).innerText();
+  const send=()=>page.locator('form[data-request-form] button[type="submit"]').click();
+  const pdf=name=>({name,mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.7 synthetic QA file')});
+  const customer={first_name:'QA',last_name:'Example',company:'QA Only LLC',email:'qa@qa-only-example.com',phone:'6514478036',city_zip:'Eagan 55122',square_footage:'12500'};
+  const fill=async(answers=customer)=>{for(const [name,value] of Object.entries(answers)) await field(name).fill(value);};
+  const complete=async()=>{await fill();await page.locator('.choice input').first().check();await field('frequency').selectOption('3 days a week');};
+  const thanked=()=>page.waitForURL('**/thank-you/');
+
+  for(const route of ['/quote/','/contact/']){
+    await page.goto(origin+route);await send();
+    check(`${route} empty request is not sent`,received.length===0);
+    check(`${route} marks all nine required answers`,await page.locator('.field-note.wrong').count()===9);
+    check(`${route} moves to the first missing answer`,await page.evaluate(()=>document.activeElement.name)==='first_name');
   }
-  await page.goto(origin+'/');await page.locator('main a[href="/quote/"]').first().click();await page.locator('form[data-ready="true"]').waitFor();check('Form initializes after client-side navigation',await page.locator('[data-step="0"]').isVisible());
+  await page.goto(origin+'/quote/');
+  for(const id of ['quick-inquiry','walkthrough-request','walkthrough-form','free-commercial-cleaning-walkthrough']) check(`Older links to #${id} still land on the form`,await page.locator(`#${id}`).count()===1);
+  await fill({email:'qa@gmail.com',phone:'447-8036',square_footage:'lots'});await field('company').focus();
+  check('Personal email is refused beside the question',(await note('email')).includes('company email'));
+  check('Incomplete phone number is refused',(await note('phone')).includes('10-digit'));
+  check('Square feet must be a number',(await note('square_footage')).includes('12,000'));
+  await complete();await field('company').focus();
+  check('Corrected answers clear their messages',await page.locator('.field-note.wrong').count()===0);
+  check('Phone and size are tidied up',await field('phone').inputValue()==='(651) 447-8036' && await field('square_footage').inputValue()==='12,500');
+  await field('start_date').fill('2000-01-01');await field('company').focus();
+  check('Past start date is refused',(await note('start_date')).includes('today or a later date'));
+  await field('start_date').fill('');
+  const picker=page.locator('#request-files');
+  await picker.setInputFiles({name:'setup.exe',mimeType:'application/octet-stream',buffer:Buffer.from('MZ')});
+  check('Programs cannot be attached',(await note('files')).includes('setup.exe') && await page.locator('.file-list li').count()===0);
+  await picker.setInputFiles([pdf('QA scope.pdf'),pdf('QA floor plan.pdf')]);
+  check('RFP files are listed',await page.locator('.file-list li').count()===2);
+  await page.locator('.file-list button').last().click();
+  check('A file can be removed again',await page.locator('.file-list li').count()===1);
+  await field('scope').fill('QA TEST ONLY. Three days a week.');
+
+  answerWith={success:false,errors:{email:'QA: no mailbox there.'}};await send();
+  await page.locator('#request-email-note.wrong').waitFor();
+  check('A problem found by the receiver shows beside its question',await note('email')==='QA: no mailbox there.');
+  answerWith={success:false,error:'QA: Telegram is down.'};await send();
+  await page.locator('[data-problem]').waitFor();
+  check('A failed request says so and gives the phone number',/Telegram is down[\s\S]*\(651\) 447-8036/.test(await page.locator('[data-problem]').innerText()));
+  check('A failed request can be emailed instead, already written',decodeURIComponent(await page.locator('[data-problem-email]').getAttribute('href')).includes('Company or property: QA Only LLC'));
+  check('Answers are kept after a failed request',await field('company').inputValue()==='QA Only LLC');
+  answerWith=null;received.length=0;
+  await Promise.all([thanked(),send()]);
+  const {form,solved}=received[0];
+  check('Request is sent once and lands on the thank-you page',received.length===1);
+  check('Browser solves the receiver’s puzzle',solved);
+  check('Request carries every contact answer',form.get('first_name')==='QA' && form.get('last_name')==='Example' && form.get('company')==='QA Only LLC' && form.get('email')===customer.email && form.get('phone')==='(651) 447-8036');
+  check('Request carries size, services and schedule',form.get('square_footage')==='12,500' && form.getAll('services_needed').join()==='Office or janitorial' && form.get('frequency')==='3 days a week' && form.get('city_zip')==='Eagan 55122');
+  check('Request carries the scope and the RFP file',form.get('scope').includes('QA TEST ONLY') && form.getAll('files').map(file=>file.name).join()==='QA scope.pdf' && form.get('files').size>10);
+  check('Request says which page and form it came from',form.get('page')==='/quote/' && form.get('form_type')==='cleaning');
+  check('Hidden spam trap stays empty',form.get('_gotcha')==='');
+
+  const ticked=async route=>{await page.goto(origin+route);return page.locator('.choice input:checked').evaluateAll(inputs=>inputs.map(input=>input.value).join());};
+  for(const [route,service] of [['/services/office-cleaning/','Office or janitorial'],['/services/medical-office-cleaning/','Medical or clinic'],['/services/industrial-warehouse-cleaning/','Warehouse'],['/services/floor-care/','Floors or carpet'],['/services/window-cleaning/','Windows'],['/services/day-porter-services/','Day porter'],['/services/disinfection-services/','Disinfection'],['/services/post-construction-cleaning/','Move-out or construction'],['/locations/eagan/office-cleaning/','Office or janitorial'],['/janitorial-contracts/','Office or janitorial'],['/locations/eagan/',''],['/industries/retail-store-cleaning/',''],['/industries/stadium-event-venue-cleaning/','']]) check(`${route} form starts with ${service || 'no service'} ticked`,await ticked(route)===service);
+
+  await page.goto(origin+'/services/snow-removal/');await send();
+  check('Snow form marks its twelve required answers',await page.locator('.field-note.wrong').count()===12);
+  await fill({first_name:'QA',last_name:'Example',company:'QA Only LLC',email:customer.email,phone:customer.phone,city_zip:'Eagan 55122',building_name:'QA Plaza',building_address:'100 Test Street',walkthrough_date:'2099-01-05'});
+  await field('facility_type').selectOption({index:1});await field('frequency').selectOption({index:1});await field('trigger_depth').selectOption('2 inches');await page.locator('.choice input').first().check();await picker.setInputFiles(pdf('QA site plan.pdf'));
+  received.length=0;await Promise.all([thanked(),send()]);
+  const snow=received[0].form;
+  check('Snow request carries its own questions and the site plan',snow.get('form_type')==='snow-removal' && snow.get('trigger_depth')==='2 inches' && snow.get('building_address')==='100 Test Street' && snow.get('walkthrough_date')==='2099-01-05' && snow.get('files').name==='QA site plan.pdf');
+
+  await page.goto(origin+'/');await page.locator('main a[href="/quote/"]').first().click();await page.waitForURL('**/quote/');await complete();received.length=0;await Promise.all([thanked(),send()]);
+  check('Form works after moving between pages',received.length===1);
   await page.goto(origin+'/resources/cleaning-cost-calculator/');
   const estimate=async()=>(await page.locator('#c-result .range').innerText()).replace(/\s/g,'');
   check('Cost calculator matches the cost guide office example',await estimate()==='$1,000–$3,000');
@@ -130,12 +148,11 @@ try{
   await page.goto(origin+'/resources/commercial-cleaning-cost-minneapolis/');
   check('Cost guide still publishes the office example',(await page.locator('main').innerText()).includes('$1,000–$3,000 per month'));
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:900}});await offline(noJS);const fallback=await noJS.newPage();await fallback.goto(origin+'/quote/');
-  for(const step of [0,1,2,3]) check(`No-JavaScript section ${step+1} remains visible`,await fallback.locator(`[data-step="${step}"]`).isVisible());
-  check('No-JavaScript submit is available',await fallback.locator('[data-submit]').isVisible());await fallback.screenshot({path:'qa-artifacts/quote-no-js-375.png',fullPage:true});
+  check('Without JavaScript the form says to call or email',/needs JavaScript[\s\S]*\(651\) 447-8036[\s\S]*@/.test(await fallback.locator('.form-end').innerText()));await fallback.screenshot({path:'qa-artifacts/quote-no-js-375.png',fullPage:true});
   await noJS.close();
   check('No browser JavaScript errors',pageErrors.length===0);
   await context.close();
 }finally{
-  writeFileSync('qa-artifacts/results.json',JSON.stringify({passed:results.length,checks:results,note:'Production submission is mocked. Receiver persistence, notifications and direct file uploads are not verified.'},null,2));
+  writeFileSync('qa-artifacts/results.json',JSON.stringify({passed:results.length,checks:results,note:'The receiver is mocked. Its checks, limits and Telegram delivery are tested in the DakotaValleyHaul-Rebuild repository.'},null,2));
   await browser.close();await new Promise(r=>server.close(r));
 }

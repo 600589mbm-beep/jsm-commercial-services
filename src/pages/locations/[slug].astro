@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
 import PageHero from '../../components/PageHero.astro';
 import MetroMap from '../../components/MetroMap.astro';
-import QuoteForm from '../../components/QuoteForm.astro';
+import RequestForm from '../../components/RequestForm.astro';
 import { BUSINESS, url } from '../../config';
 import { LOCATIONS, CITY_LOCAL } from '../../data/locations';
 import { SERVICES } from '../../data/services';
@@ -108,7 +108,7 @@ const description = isAppleValley
       <aside class="panel follow-form">
         <h2>Get Commercial Cleaning Pricing in {location.name}</h2>
         <p>Tell JSM about your facility, current provider, required schedule, and priority services. {BUSINESS.responsePromise}</p>
-        <QuoteForm />
+        <RequestForm />
       </aside>
     </div>
   </section>

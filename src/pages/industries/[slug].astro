@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
-import QuoteForm from '../../components/QuoteForm.astro';
+import RequestForm from '../../components/RequestForm.astro';
 import PageHero from '../../components/PageHero.astro';
 import { INDUSTRY_ILLUSTRATION_KEYS } from '../../data/serviceIllustrations';
 import { BUSINESS, url } from '../../config';
@@ -102,7 +102,7 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
       <aside class="panel follow">
         <h2>Request a Facility-Specific Quote</h2>
         <p>Tell JSM about your {industry.noun}. {BUSINESS.responsePromise}</p>
-        <QuoteForm variant="cleaning" />
+        <RequestForm />
       </aside>
     </div>
   </section>

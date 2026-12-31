@@ -26,9 +26,9 @@ export const BUSINESS = {
   phoneHref: 'tel:+16514478036',
   email: 'sales@jsmcommercialservices.com',
   infoEmail: 'info@jsmcommercialservices.com',
-  // All JSM quote / walkthrough forms post to the same Cloudflare Worker used
-  // by Dakota Valley, which routes submissions to the shared Telegram chat.
-  formspreeEndpoint: 'https://dakota-valley-telegram-bridge.dakota-valley-haul-600589.workers.dev/jsm',
+  // Every request form goes to the Cloudflare Worker shared with Dakota Valley,
+  // which checks it, keeps spam out and sends it to the Telegram chat.
+  formEndpoint: 'https://dakota-valley-telegram-bridge.dakota-valley-haul-600589.workers.dev/jsm',
   hours: 'Mon–Fri 9am–5pm',
   address: {
     street: '7287 153rd St W #240868',

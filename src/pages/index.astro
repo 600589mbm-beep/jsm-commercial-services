@@ -45,15 +45,15 @@ const facilities = [
 const faqs = [
   {
     q: 'How do I request a commercial cleaning walkthrough?',
-    a: 'Open the walkthrough form, describe your building, choose your cleaning frequency and suggest a date and time window. JSM will contact you to confirm availability. Selecting a date is a request, not a confirmed appointment.',
+    a: 'Open the request form and tell us who you are, where the building is, its square feet and what you need cleaned. JSM contacts you to agree on a visit date. Sending the form is a request, not a confirmed appointment.',
   },
   {
     q: 'Can I request cleaning from one to seven days per week?',
-    a: 'Yes. The request form lets you specify one through seven days per week, choose preferred weekdays and explain your preferred cleaning hours. JSM reviews the scope and confirms a service schedule in the proposal. One-time and custom schedules can also be requested.',
+    a: 'Yes. The request form lets you choose one through seven days per week, every other week, monthly or a one-time project. Add preferred weekdays and hours with your scope. JSM reviews it and confirms a service schedule in the proposal.',
   },
   {
     q: 'Can I share an existing RFP or building scope?',
-    a: 'Yes. Add a document link or paste your RFP requirements in the walkthrough form. File attachments can be emailed separately to JSM with your building name and address. Include the bid deadline and any site-visit requirements.',
+    a: 'Yes. Upload your files with the request form, paste your requirements, or add a link to your documents. Include the bid deadline and any site-visit requirements.',
   },
   {
     q: 'What determines the price of commercial cleaning?',
@@ -86,7 +86,7 @@ const faqSchema = {
       </p>
       <div class="actions">
         <a class="btn btn-primary" href={url('/quote')}>Request a Free Walkthrough</a>
-        <a class="link" href={url('/quote/#quick-inquiry')}>Request a quick callback</a>
+        <a class="link" href={url('/quote/#walkthrough-form')}>Send us your RFP</a>
       </div>
       <ul class="hero-proof">
         <li>Owner-led service</li>
@@ -139,11 +139,11 @@ const faqSchema = {
           </dl>
         </li>
         <li>
-          <h3>Request a visit and share the scope</h3>
-          <p>A preferred walkthrough date, plus your RFP link, requirements or proposal deadline.</p>
+          <h3>Share the scope or your RFP</h3>
+          <p>Upload your documents or describe the work, with your start date and proposal deadline.</p>
           <dl class="slip" aria-hidden="true">
-            <div><dt>Preferred visit</dt><dd>Tuesday morning</dd></div>
-            <div><dt>RFP</dt><dd>Link included</dd></div>
+            <div><dt>RFP</dt><dd>2 files attached</dd></div>
+            <div><dt>Start date</dt><dd>First of the month</dd></div>
             <div><dt>Proposal due</dt><dd>End of month</dd></div>
           </dl>
         </li>
@@ -194,7 +194,7 @@ const faqSchema = {
       <div>
         <p class="eyebrow">For property managers and procurement teams</p>
         <h2 id="rfp-heading">Already have an RFP or cleaning scope? <span>Send it with your request.</span></h2>
-        <p>Add a link or paste your requirements in the walkthrough form. Email attachments separately with the building name and address.</p>
+        <p>Upload your documents with the request form, or paste your requirements. Up to five files, 25 MB together.</p>
         <a class="btn btn-primary" href={url('/quote')}>Start a Walkthrough and RFP Request</a>
       </div>
       <div>
@@ -285,7 +285,7 @@ const faqSchema = {
       <h2 id="closing-heading">Tell us what clean needs to look like</h2>
       <div>
         <a class="btn btn-primary" href={url('/quote')}>Request a Free Walkthrough</a>
-        <p>JSM confirms preferred dates. {BUSINESS.responsePromise}</p>
+        <p>JSM agrees the visit date with you. {BUSINESS.responsePromise}</p>
       </div>
     </div>
   </section>

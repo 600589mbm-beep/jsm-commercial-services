@@ -35,11 +35,11 @@ check('Snow pillar JSON-LD includes Service', flatTypes.includes('Service'));
 check('Snow pillar JSON-LD includes BreadcrumbList', flatTypes.includes('BreadcrumbList'));
 check('Snow pillar JSON-LD includes FAQPage', flatTypes.includes('FAQPage'));
 
-for (const field of ['trigger_depth','walkthrough_date','walkthrough_time','rfp_due_date','document_url','priority_areas','business_hours']) {
+for (const field of ['trigger_depth','walkthrough_date','walkthrough_time','rfp_due_date','scope','priority_areas','business_hours']) {
   check(`Snow form contains ${field}`, snow.includes(`name=\"${field}\"`) || snow.includes(`name="${field}"`));
 }
 check('Snow form explains requested date is not confirmed', snow.toLowerCase().includes('preferred date only') && snow.toLowerCase().includes('confirm availability'));
-check('Snow form does not expose public file upload input', !/type=["']file["']/i.test(snow));
+check('Snow form accepts an RFP or site plan', /type=["']file["']/i.test(snow));
 
 const priority = ['minneapolis','st-paul','apple-valley','eagan','bloomington','burnsville','lakeville','woodbury','eden-prairie','edina'];
 for (const city of priority) {

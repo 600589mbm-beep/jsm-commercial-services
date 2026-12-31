@@ -1,0 +1,16 @@
+---
+// Who is asking. Shared by every request form.
+import FormField from './FormField.astro';
+interface Props { heading?: string; companyLabel?: string }
+const { heading = 'Who should we contact?', companyLabel = 'Company or property' } = Astro.props;
+---
+<section class="form-part">
+  <h3>{heading}</h3>
+  <div class="fields">
+    <FormField label="First name" name="first_name" required maxlength="60" autocomplete="given-name" error="Enter your first name." />
+    <FormField label="Last name" name="last_name" required maxlength="60" autocomplete="family-name" error="Enter your last name." />
+    <FormField label={companyLabel} name="company" wide required maxlength="120" autocomplete="organization" error="Enter your company or property name." />
+    <FormField label="Work email" name="email" type="email" wide="phone" required maxlength="254" autocomplete="email" inputmode="email" hint="A company email, not Gmail or Yahoo." error="Enter your work email, like name@yourcompany.com." />
+    <FormField label="Phone" name="phone" type="tel" wide="phone" required maxlength="40" autocomplete="tel" inputmode="tel" error="Enter a 10-digit phone number." />
+  </div>
+</section>

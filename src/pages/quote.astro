@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import WalkthroughForm from '../components/WalkthroughForm.astro';
-import QuickInquiryForm from '../components/QuickInquiryForm.astro';
+import RequestForm from '../components/RequestForm.astro';
 import PageHero from '../components/PageHero.astro';
 import { BUSINESS, url } from '../config';
 
@@ -17,29 +16,31 @@ const crumbs = {
 
 <Base
   title="Schedule a Cleaning Walkthrough | Twin Cities | JSM"
-  description="Request a free Twin Cities cleaning walkthrough. Choose a preferred date, describe your building, set 1–7 cleaning days per week and share your RFP."
+  description="Request a free Twin Cities cleaning walkthrough. Share your square footage and cleaning schedule, and upload your RFP or scope of work."
 >
-  <PageHero title="A better cleaning plan starts with your building" crumbs={[['Home', '/'], ['Free walkthrough', null]]} sheetTitle="Four steps to a detailed request">
+  <PageHero title="A better cleaning plan starts with your building" crumbs={[['Home', '/'], ['Free walkthrough', null]]} sheetTitle="What we ask for">
     <p>Request a free, no-obligation commercial cleaning walkthrough for your Twin Cities facility. We review your building, cleaning priorities and preferred schedule, then prepare a written proposal based on the agreed scope.</p>
     <Fragment slot="actions">
-      <a class="btn btn-primary" href="#quick-inquiry">Request a Quick Callback</a>
-      <a class="btn btn-outline" href="#walkthrough-form">Plan a Detailed Walkthrough</a>
+      <a class="btn btn-primary" href="#walkthrough-form">Start My Request</a>
+      <a class="btn btn-outline" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
     </Fragment>
     <p class="hero-note" slot="note">For offices, clinics, retail stores, warehouses and managed properties. No purchase required. JSM confirms the visit date and service availability.</p>
     <ol class="preview" slot="sheet">
-      <li><strong>Building</strong><span>Type, address and spaces</span></li>
-      <li><strong>Cleaning</strong><span>1–7 days and timing</span></li>
-      <li><strong>Visit and RFP</strong><span>Date, scope and documents</span></li>
-      <li><strong>Contact</strong><span>Review and send</span></li>
+      <li><strong>Contact</strong><span>Name, work email and phone</span></li>
+      <li><strong>Building</strong><span>City, square feet and schedule</span></li>
+      <li><strong>Scope</strong><span>Your RFP, or a few words</span></li>
     </ol>
   </PageHero>
 
   <section class="section">
     <div class="container request-layout">
       <div id="walkthrough-request" class="requests">
-        <section id="quick-inquiry" class="panel" aria-label="Quick callback or quote inquiry"><QuickInquiryForm /></section>
-        <section id="free-commercial-cleaning-walkthrough" aria-label="Detailed walkthrough request">
-          <div id="walkthrough-form" class="panel"><WalkthroughForm /></div>
+        <section id="free-commercial-cleaning-walkthrough" aria-labelledby="quick-inquiry">
+          <div id="walkthrough-form" class="panel">
+            <h2 id="quick-inquiry">Tell us what you need</h2>
+            <p>One form for a walkthrough, a quote or an RFP. It takes about two minutes.</p>
+            <RequestForm />
+          </div>
           <p class="terms">The walkthrough and proposal are free, and cleaning services are quoted separately. Offered for commercial properties within JSM’s Twin Cities service area. Walkthrough date and service availability are subject to confirmation by JSM.</p>
         </section>
       </div>
@@ -53,7 +54,7 @@ const crumbs = {
         </ol>
         <div class="aside-block">
           <h3>Documents ready?</h3>
-          <p>Add your RFP link or paste your requirements in step 3. Attachments can be emailed separately with the building name and address.</p>
+          <p>Upload your RFP, scope or floor plan with the form. Files over 25 MB can be emailed with the building name and address.</p>
           <a class="link" href={`mailto:${BUSINESS.email}`}>Email your documents</a>
         </div>
         <div class="aside-block">
@@ -80,7 +81,7 @@ const crumbs = {
   .preview span { color: var(--text-soft); }
 
   .request-layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 3rem clamp(3rem, 6vw, 5rem); align-items: start; }
-  .requests { display: grid; gap: 2.5rem; min-width: 0; }
+  .requests { min-width: 0; }
   .terms { margin-top: 1.25rem; color: var(--text-soft); font-size: .9375rem; }
   .request-aside { position: sticky; top: calc(var(--header-h) + 2rem); }
   .request-aside h2 { font-size: 1.6rem; }
