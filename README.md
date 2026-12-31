@@ -73,6 +73,7 @@ Service and industry pages carry customer-facing aliases in copy and structured 
 | Sample cleaning schedule on the home page | `src/components/ScopeSheet.astro` |
 | Snow site plan | `src/components/SnowSitePlan.astro` |
 | Logo artwork | `public/images/jsm-logo.svg` and `jsm-logo-reversed.svg` (for dark backgrounds) |
+| Cost calculator estimates | the `GUIDE` table in `src/pages/resources/cleaning-cost-calculator.astro` (keep the guides in `src/data/costGuides.ts` in step) |
 | Preview card for shared links | `public/og-default.jpg` (1200 × 630) |
 | Header navigation and mobile menu | `src/components/Header.astro` |
 | Phone call and walkthrough bar | `src/components/StickyCall.astro` |
