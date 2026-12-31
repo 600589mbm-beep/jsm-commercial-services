@@ -143,5 +143,7 @@ import { PILLAR_SLUG } from '../../data/costGuides';
     calc.addEventListener('input', update);
     update();
   }
+  // Start at once: the page-load event waits for every outside request, however slow.
+  initCalc();
   document.addEventListener('astro:page-load', initCalc);
 </script>

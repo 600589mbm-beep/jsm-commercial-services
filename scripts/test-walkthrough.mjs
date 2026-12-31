@@ -122,6 +122,11 @@ try{
   check('Cost calculator matches the cost guide office example',await estimate()==='$1,000–$3,000');
   await page.locator('#c-type').selectOption('warehouse');await page.locator('#c-sqft').fill('100000');
   check('Cost calculator matches the cost guide warehouse example',await estimate()==='$1,500–$4,000');
+  const slow=await browser.newContext({viewport:{width:375,height:900}});await offline(slow);const waiting=await slow.newPage();
+  await waiting.route('**/track?*',async route=>{await new Promise(done=>setTimeout(done,6000));await route.abort().catch(()=>{});});
+  await waiting.goto(origin+'/resources/cleaning-cost-calculator/',{waitUntil:'commit'});
+  check('Cost calculator does not wait for a slow visitor tracker',await waiting.locator('#c-result .range').waitFor({timeout:3000}).then(()=>true,()=>false));
+  await slow.close();
   await page.goto(origin+'/resources/commercial-cleaning-cost-minneapolis/');
   check('Cost guide still publishes the office example',(await page.locator('main').innerText()).includes('$1,000–$3,000 per month'));
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:900}});await offline(noJS);const fallback=await noJS.newPage();await fallback.goto(origin+'/quote/');

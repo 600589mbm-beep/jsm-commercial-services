@@ -61,5 +61,7 @@ import { BUSINESS, url } from '../config';
     covered.forEach((element) => watcher!.observe(element));
     if (covered.length === 0) bar.removeAttribute('data-away');
   }
+  // Start at once: the page-load event waits for every outside request, however slow.
+  watchPage();
   document.addEventListener('astro:page-load', watchPage);
 </script>
