@@ -70,6 +70,7 @@ img { height: auto; }
 
 a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a:hover { color: var(--brand-dark); text-decoration-thickness: 2px; }
+a[href^="tel:"] { white-space: nowrap; }
 
 ::selection { background: var(--brand); color: #fff; }
 
