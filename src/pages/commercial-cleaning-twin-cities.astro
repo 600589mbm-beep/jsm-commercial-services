@@ -13,12 +13,12 @@ const buildings = [
   {name:'Schools, gyms & other facilities',href:'/industries',copy:'Explain how the building is used, when rooms are occupied, and which areas need extra attention. Classrooms, locker rooms, common spaces and event areas can each require a different task schedule.'},
 ];
 const faqs = [
-  {q:'How do I schedule a commercial cleaning walkthrough in the Twin Cities?',a:'Complete the JSM walkthrough request with your building type, address, cleaning frequency and preferred date. Choose a Central Time window or ask JSM to contact you to arrange a visit. JSM must confirm the appointment before the walkthrough is booked.'},
-  {q:'Can I specify exactly how many days a week the building needs cleaning?',a:'Yes. Select one through seven days per week in the form and optionally choose the exact weekdays. You can also request a one-time project, a custom or rotating schedule, or help choosing a frequency. The final schedule is confirmed in the proposal.'},
-  {q:'Can I submit a janitorial RFP or existing building scope?',a:'Share an HTTPS document link or paste your requirements in the walkthrough form. Email file attachments separately with the building name and address. Include the proposal deadline, required walkthrough details, areas to be cleaned, service frequencies and submission instructions.'},
-  {q:'What if I do not know the square footage?',a:'Leave the square-footage field blank and describe the spaces you need cleaned. An estimate is useful when available, but the walkthrough can help clarify the cleanable area and scope before pricing is finalized.'},
-  {q:'Can one request cover several buildings?',a:'Yes. Enter the number of locations and add the other addresses, or share a site schedule with your RFP. Specify the building type, size, cleaning days and priorities separately for each address so different sites are not treated as identical.'},
-  {q:'Does choosing a date immediately reserve an appointment?',a:'No. Dates and time windows in the form are preferences. JSM reviews the request and contacts you to confirm availability, the meeting time and any check-in instructions.'},
+  {q:'How do I schedule a commercial cleaning walkthrough in the Twin Cities?',a:'Send the JSM request form with your contact details, the building’s city or ZIP, its square feet, the services you need and how often. JSM contacts you to arrange a visit and must confirm the appointment before the walkthrough is booked.'},
+  {q:'Can I specify exactly how many days a week the building needs cleaning?',a:'Yes. Select one through seven days per week in the form, every other week, monthly or a one-time project. Add exact weekdays, or a custom or rotating schedule, with your scope. If you are not sure, say so and JSM will help you choose. The final schedule is confirmed in the proposal.'},
+  {q:'Can I submit a janitorial RFP or existing building scope?',a:'Yes. Upload your files with the request form, paste your requirements, or add a link to your documents. Include the proposal deadline, required walkthrough details, areas to be cleaned, service frequencies and submission instructions.'},
+  {q:'What if I do not know the square footage?',a:'Enter your best estimate and describe the spaces you need cleaned. The walkthrough helps clarify the cleanable area and scope before pricing is finalized.'},
+  {q:'Can one request cover several buildings?',a:'Yes. List the other addresses with your scope, or upload a site schedule with your RFP. Specify the building type, size, cleaning days and priorities separately for each address so different sites are not treated as identical.'},
+  {q:'Does sending the form reserve a walkthrough appointment?',a:'No. JSM reviews the request and contacts you to agree on the visit date, the meeting time and any check-in instructions.'},
 ];
 const schema = {'@context':'https://schema.org','@graph':[
   {'@type':'Service',name:'Twin Cities commercial cleaning and janitorial services',serviceType:'Commercial cleaning and janitorial services',provider:{'@id':BUSINESS.website+'/#localbusiness'},areaServed:{'@type':'AdministrativeArea',name:BUSINESS.serviceArea},url:BUSINESS.website+'/commercial-cleaning-twin-cities/',description:'Building-specific commercial cleaning proposals, recurring cleaning schedules and facility walkthrough requests across the Twin Cities metro.'},
@@ -79,7 +79,7 @@ const schema = {'@context':'https://schema.org','@graph':[
       <div>
         <h2>Submit a janitorial RFP with the building context</h2>
         <p>Your RFP may already include the task list, floor plan, service days, insurance requirements and bid instructions. Sharing it with your request helps keep the walkthrough discussion tied to the building’s actual requirements.</p>
-        <p>The form accepts document links and pasted requirements. File attachments are emailed separately. Grant document access to <EmailLink address={BUSINESS.email} /> rather than making confidential files public.</p>
+        <p>Upload your files with the request form, up to five files and 25 MB together. If you share a link instead, grant access to <EmailLink address={BUSINESS.email} /> rather than making confidential files public.</p>
         <div class="actions"><a class="btn btn-primary" href={url('/quote')}>Start a Walkthrough and RFP Request</a></div>
       </div>
       <div>

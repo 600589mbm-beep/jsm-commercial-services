@@ -17,8 +17,7 @@ const { heading = 'Ready for a cleaner facility?' } = Astro.props;
     </div>
     <div class="cta-actions">
       <a class="btn btn-primary" href={url('/quote')}>Get My Free Quote</a>
-      <a class="btn btn-outline" href={url('/quote/#quick-inquiry')}>Request a Quick Callback</a>
-      <a class="cta-phone" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
+      <a class="btn btn-outline" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
     </div>
   </div>
 </section>
@@ -30,6 +29,5 @@ const { heading = 'Ready for a cleaner facility?' } = Astro.props;
   p { max-width: 42rem; }
   .lead { margin: 1.1rem 0 .6rem; color: #fff; }
   .cta-actions { display: grid; gap: .75rem; }
-  .cta-phone { padding: .6rem; text-align: center; font-weight: 620; }
   @media (max-width: 860px) { .cta-layout { grid-template-columns: minmax(0, 1fr); } }
 </style>

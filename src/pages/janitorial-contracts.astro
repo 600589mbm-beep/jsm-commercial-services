@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import PageHero from '../components/PageHero.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { BUSINESS, url } from '../config';
 import { breadcrumbList } from '../lib/breadcrumbs';
 
@@ -187,7 +187,7 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
         </ul>
         <a class="link" href={url('/locations/apple-valley')}>Commercial Cleaning in Apple Valley</a>
       </div>
-      <aside class="panel"><h2>Request Contract Pricing</h2><QuoteForm /></aside>
+      <aside class="panel"><h2>Request Contract Pricing</h2><p>Tell us about your building, or upload your RFP. {BUSINESS.responsePromise}</p><RequestForm service="janitorial-services" /></aside>
     </div>
   </section>
 

@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import CTA from '../../../components/CTA.astro';
 import PageHero from '../../../components/PageHero.astro';
-import QuoteForm from '../../../components/QuoteForm.astro';
+import RequestForm from '../../../components/RequestForm.astro';
 import { BUSINESS, url } from '../../../config';
 import { LOCATIONS, CITY_LOCAL } from '../../../data/locations';
 import { SERVICES } from '../../../data/services';
@@ -133,7 +133,7 @@ const description = isSnow
             <p class="soft"><small>Preferred dates require confirmation. Route and contract availability depend on the property and seasonal capacity.</small></p>
           </>
         ) : (
-          <><p>Tell us about your facility. {BUSINESS.responsePromise}</p><QuoteForm variant="cleaning" /></>
+          <><p>Tell us about your building, or upload your RFP. {BUSINESS.responsePromise}</p><RequestForm service={service.slug} /></>
         )}
       </aside>
     </div>

@@ -1,0 +1,21 @@
+---
+// RFP or scope of work: files, pasted text, or both. Shared by every request form.
+import FormField from './FormField.astro';
+interface Props { heading?: string; label?: string; placeholder?: string }
+const {
+  heading = 'RFP or scope of work',
+  label = 'Describe the work, or paste a link to your documents',
+  placeholder = 'Rooms, restrooms, floors, hours we can work, bid deadline',
+} = Astro.props;
+---
+<section class="form-part">
+  <h3>{heading}</h3>
+  <div class="upload" data-upload>
+    <input class="sr-only" type="file" id="request-files" name="files" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.jpg,.jpeg,.png,.webp" aria-describedby="request-files-help request-files-note" />
+    <label class="btn btn-line" for="request-files">Choose Files</label>
+    <p id="request-files-help">PDF, Word, Excel or photos. Up to 5&nbsp;files, 25&nbsp;MB total.<span class="drop-tip"> You can also drop them here.</span></p>
+  </div>
+  <ul class="file-list" data-file-list hidden></ul>
+  <small id="request-files-note" class="field-note" aria-live="polite"></small>
+  <FormField label={label} name="scope" as="textarea" wide rows="4" maxlength="6000" placeholder={placeholder} />
+</section>

@@ -108,7 +108,7 @@ export const SNOW_LOCAL: Record<string, SnowLocal> = {
       'For busy commercial sites, define priority zones before winter rather than trying to decide them during an event.',
     faqs: [
       { q: 'Can a Burnsville snow scope separate parking-lot and sidewalk service?', a: 'Yes. Lots, walks, entrances, de-icing and hauling should be broken out clearly enough that the property manager knows what is included and can compare proposals fairly.' },
-      { q: 'Can I submit an existing Burnsville snow scope?', a: 'Yes. Share an HTTPS document link, paste the requirements into the form, or email the RFP separately with the property name and address.' },
+      { q: 'Can I submit an existing Burnsville snow scope?', a: 'Yes. Upload it with the snow request form, paste the requirements, or add a link to your documents.' },
     ],
   },
   lakeville: {

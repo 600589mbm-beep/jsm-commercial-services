@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
 import PageHero from '../../components/PageHero.astro';
-import QuoteForm from '../../components/QuoteForm.astro';
+import RequestForm from '../../components/RequestForm.astro';
 import { BUSINESS, url } from '../../config';
 import { breadcrumbList } from '../../lib/breadcrumbs';
 
@@ -136,7 +136,7 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
         <h2>Share the facility, event calendar, and required turnaround</h2>
         <p>JSM will review whether the requested venue scope fits the service area, schedule, and available staffing capacity.</p>
       </div>
-      <aside class="panel"><h2>Request a Venue Walkthrough</h2><QuoteForm /></aside>
+      <aside class="panel"><h2>Request a Venue Walkthrough</h2><p>Tell us about your venue, or upload your RFP. {BUSINESS.responsePromise}</p><RequestForm /></aside>
     </div>
   </section>
 

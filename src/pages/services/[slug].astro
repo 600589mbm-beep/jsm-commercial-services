@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
-import QuoteForm from '../../components/QuoteForm.astro';
+import RequestForm from '../../components/RequestForm.astro';
 import PageHero from '../../components/PageHero.astro';
 import { SERVICE_ILLUSTRATION_KEYS } from '../../data/serviceIllustrations';
 import { BUSINESS, url } from '../../config';
@@ -94,8 +94,8 @@ const description = isJanitorial
       </div>
       <aside class="panel">
         <h2>Request a Free Walkthrough</h2>
-        <p>Tell us about your facility. {BUSINESS.responsePromise}</p>
-        <QuoteForm variant="cleaning" />
+        <p>Tell us about your building, or upload your RFP. {BUSINESS.responsePromise}</p>
+        <RequestForm service={service.slug} />
       </aside>
     </div>
   </section>

@@ -1,0 +1,19 @@
+---
+// One question on a request form: label, control, and a line below it for help or for what went wrong.
+interface Props {
+  label: string;
+  name: string;
+  as?: 'input' | 'select' | 'textarea';
+  hint?: string;
+  error?: string;
+  wide?: boolean | 'phone';
+  [attribute: string]: unknown;
+}
+const { label, name, as: Control = 'input', hint, error, wide, ...attributes } = Astro.props;
+const id = `request-${name}`;
+---
+<div class:list={['field', { wide: wide === true, 'wide-phone': wide === 'phone' }]}>
+  <label for={id}>{label}{attributes.required && <span aria-hidden="true"> *</span>}</label>
+  <Control id={id} name={name} data-error={error} aria-describedby={`${id}-note`} {...attributes}><slot /></Control>
+  <small id={`${id}-note`} class="field-note" aria-live="polite">{hint}</small>
+</div>

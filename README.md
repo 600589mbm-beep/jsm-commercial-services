@@ -50,7 +50,8 @@ Service and industry pages carry customer-facing aliases in copy and structured 
 
 - Responsive desktop and mobile navigation with direct call and walkthrough actions
 - Phone-only call and walkthrough bar that steps aside while a form, the page's own walkthrough button or the footer is on screen
-- Four-step walkthrough form and a short callback form, aligned with Google-listed facility and service types
+- One request form with first and last name, work email, phone, square feet, schedule and RFP upload, plus a snow version with site-walk questions
+- Spam protection the customer never sees; requests and files arrive in Telegram
 - Facility Care Program for explaining delivery, quality control, and accountability
 - Vendor-transition page for organizations actively replacing an incumbent contractor
 - RFP template, vendor scorecard, cost calculator, and buying guides for procurement-stage visitors
@@ -60,7 +61,9 @@ Service and industry pages carry customer-facing aliases in copy and structured 
 | What to change | Where |
 | --- | --- |
 | Business name, phone, email, hours, address, and stats | `src/config.ts` |
-| Quote-form destination | `formspreeEndpoint` in `src/config.ts` |
+| Request form questions and choices | `src/components/RequestForm.astro`; snow questions in `src/components/SnowWalkthroughForm.astro` |
+| Parts both forms share | `FormContact`, `FormFiles`, `FormSend` and `FormField` in `src/components/`, behavior in `src/scripts/request-form.ts` |
+| Where requests go | `formEndpoint` in `src/config.ts`. The receiver, its spam checks and its limits are in `worker/jsm-request.js` in the `DakotaValleyHaul-Rebuild` repository |
 | Services and Google-facing aliases | `src/data/services.ts` |
 | Cities served | `src/data/locations.ts` |
 | Data-driven industry pages | `src/data/industries.ts` |

@@ -1,0 +1,56 @@
+---
+// The request form used across the site. It is checked and delivered by src/scripts/request-form.ts.
+import FormContact from './FormContact.astro';
+import FormField from './FormField.astro';
+import FormFiles from './FormFiles.astro';
+import FormSend from './FormSend.astro';
+import { BUSINESS } from '../config';
+
+interface Props {
+  /** Slug of the service this page is about, so its choice starts ticked. */
+  service?: string;
+}
+const { service } = Astro.props;
+
+const services: [string, string[]?][] = [
+  ['Office or janitorial', ['office-cleaning', 'janitorial-services']],
+  ['Medical or clinic', ['medical-office-cleaning']],
+  ['Warehouse', ['industrial-warehouse-cleaning']],
+  ['Floors or carpet', ['floor-care', 'carpet-cleaning']],
+  ['Windows', ['window-cleaning']],
+  ['Day porter', ['day-porter-services']],
+  ['Disinfection', ['disinfection-services']],
+  ['Move-out or construction', ['commercial-move-out-cleaning', 'post-construction-cleaning']],
+  ['Snow and ice', ['snow-removal']],
+  ['Something else'],
+];
+const frequencies = ['7 days a week', '6 days a week', '5 days a week', '4 days a week', '3 days a week', '2 days a week', '1 day a week', 'Every other week', 'Monthly', 'One time', 'Not sure yet'];
+---
+<form action={BUSINESS.formEndpoint} method="POST" enctype="multipart/form-data" data-astro-reload data-request-form class="request-form">
+  <input type="hidden" name="form_type" value="cleaning" />
+  <p class="form-key">Fields marked * are required.</p>
+  <FormContact />
+  <section class="form-part">
+    <h3>What do you need?</h3>
+    <div class="fields">
+      <FormField label="City or ZIP" name="city_zip" required maxlength="80" autocomplete="postal-code" placeholder="55122" hint="Of the building." error="Enter the city or ZIP code of the building." />
+      <FormField label="Square feet" name="square_footage" required maxlength="20" inputmode="numeric" autocomplete="off" placeholder="12,000" hint="An estimate is fine." error="Enter a number, like 12,000. An estimate is fine." />
+      <fieldset class="field wide" data-choices data-error="Choose at least one." aria-describedby="request-services_needed-note">
+        <legend>What do you need scheduled?<span aria-hidden="true"> *</span></legend>
+        <div class="choices">
+          {services.map(([label, pages]) => (
+            <label class="choice"><input type="checkbox" name="services_needed" value={label} checked={Boolean(service && pages?.includes(service))} /><span>{label}</span></label>
+          ))}
+        </div>
+        <small id="request-services_needed-note" class="field-note" aria-live="polite"></small>
+      </fieldset>
+      <FormField label="How often?" name="frequency" as="select" wide="phone" required error="Choose how often.">
+        <option value="">Choose one</option>
+        {frequencies.map((frequency) => <option>{frequency}</option>)}
+      </FormField>
+      <FormField label="Start date" name="start_date" type="date" wide="phone" />
+    </div>
+  </section>
+  <FormFiles />
+  <FormSend button="Send My Request" />
+</form>

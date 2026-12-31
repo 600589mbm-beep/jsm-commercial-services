@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EmailLink from '../components/EmailLink.astro';
-import QuickInquiryForm from '../components/QuickInquiryForm.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { BUSINESS, url } from '../config';
 ---
 
@@ -25,8 +25,9 @@ import { BUSINESS, url } from '../config';
         </dl>
       </div>
       <aside class="panel">
-        <QuickInquiryForm />
-        <p class="detailed-option">Ready to share building details? <a class="link" href={url('/quote/#walkthrough-form')}>Plan a detailed walkthrough</a></p>
+        <h2>Send us your request</h2>
+        <p>Tell us about your building, or upload your RFP. {BUSINESS.responsePromise}</p>
+        <RequestForm />
       </aside>
     </div>
   </section>
@@ -53,7 +54,6 @@ import { BUSINESS, url } from '../config';
   dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--border); }
   dt { color: var(--text-soft); }
   dd { margin: 0; color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
-  .detailed-option { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
   .map { display: block; border: 0; background: var(--bg-alt); }
   @media (max-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (min-width: 961px) and (max-width: 1100px) { dl > div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; } }
