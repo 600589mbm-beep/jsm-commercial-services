@@ -46,10 +46,12 @@ export function initWalkthroughForms(): void {
       form.querySelectorAll<HTMLElement>('[aria-invalid]').forEach(el => {el.removeAttribute('aria-invalid'); el.removeAttribute('aria-errormessage');});
       errorBox!.hidden = true;
     }
+    // For display only; the form still sends the plain date.
+    const readableDate = (value:string) => value && new Date(`${value}T12:00:00`).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
     function review():void {
       const target = form.querySelector<HTMLElement>('[data-review]');
       if(!target) return;
-      const rows = [['Building type',field('facility_type').value || 'Not selected'],['Cleaning',field('frequency').value || 'Not selected'],['Preferred days',weekdays.filter(d => d.checked).map(d => d.value).join(', ') || 'Discuss with JSM'],['Walkthrough',field('walkthrough_preference').value === 'Choose a preferred date' ? `${field('walkthrough_date').value || 'Date needed'} · ${field('walkthrough_time').value || 'Time needed'}` : field('walkthrough_preference').value],['Documents',field('document_delivery').value]];
+      const rows = [['Building type',field('facility_type').value || 'Not selected'],['Cleaning',field('frequency').value || 'Not selected'],['Preferred days',weekdays.filter(d => d.checked).map(d => d.value).join(', ') || 'Discuss with JSM'],...(field('walkthrough_preference').value === 'Choose a preferred date' ? [['Walkthrough date',readableDate(field('walkthrough_date').value) || 'Date needed'],['Time window',field('walkthrough_time').value || 'Time needed']] : [['Walkthrough',field('walkthrough_preference').value]]),['Documents',field('document_delivery').value]];
       target.replaceChildren();
       rows.forEach(([label,text]) => {const dt = document.createElement('dt'); const dd = document.createElement('dd'); dt.textContent = label; dd.textContent = text; target.append(dt,dd);});
     }

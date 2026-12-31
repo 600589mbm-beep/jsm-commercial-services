@@ -78,9 +78,8 @@ const submitText = snow ? 'Request Snow Pricing' : 'Request My Free Walkthrough'
   <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
   <div class="form-section">
-    <div class="section-number" aria-hidden="true">1</div>
-    <div class="section-content">
-      <h3>{snow ? 'Tell us about the property' : 'Tell us about the facility'}</h3>
+    <div>
+      <h3>1. {snow ? 'Tell us about the property' : 'Tell us about the facility'}</h3>
       <div class="field-grid">
         <label>
           <span>{snow ? 'Property type' : 'Commercial facility type'} *</span>
@@ -108,7 +107,7 @@ const submitText = snow ? 'Request Snow Pricing' : 'Request My Free Walkthrough'
 
         <label>
           <span>City or ZIP *</span>
-          <input name="city_zip" type="text" required autocomplete="postal-code" placeholder="Apple Valley, MN or 55124" />
+          <input name="city_zip" type="text" required autocomplete="postal-code" placeholder="Eagan or 55122" />
         </label>
 
         {!snow && (
@@ -128,11 +127,10 @@ const submitText = snow ? 'Request Snow Pricing' : 'Request My Free Walkthrough'
   </div>
 
   <div class="form-section">
-    <div class="section-number" aria-hidden="true">2</div>
-    <div class="section-content">
+    <div>
       <fieldset>
-        <legend>{snow ? 'What needs coverage?' : 'Which services are you considering?'}</legend>
-        <p class="field-help">Select all that apply.</p>
+        <legend>2. {snow ? 'What needs coverage?' : 'Which services are you considering?'}</legend>
+        <p class="help">Select all that apply.</p>
         <div class="check-grid">
           {serviceOptions.map((service, index) => (
             <label class="check-option" for={`${prefix}-service-${index}`}>
@@ -157,9 +155,8 @@ const submitText = snow ? 'Request Snow Pricing' : 'Request My Free Walkthrough'
   </div>
 
   <div class="form-section">
-    <div class="section-number" aria-hidden="true">3</div>
-    <div class="section-content">
-      <h3>Where should JSM follow up?</h3>
+    <div>
+      <h3>3. Where should JSM follow up?</h3>
       <div class="field-grid">
         <label>
           <span>Name *</span>
@@ -199,30 +196,18 @@ const submitText = snow ? 'Request Snow Pricing' : 'Request My Free Walkthrough'
 </form>
 
 <style>
-  .quote-form { display: grid; gap: 1.2rem; }
+  .quote-form { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
   .honeypot { display: none !important; }
-  .form-section { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: .85rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
-  .section-number { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: .9rem; }
-  .section-content { min-width: 0; }
-  .section-content h3, legend { margin: .2rem 0 .8rem; color: var(--navy); font-size: 1rem; font-weight: 800; }
-  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  legend { padding: 0; }
-  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
-  label { display: grid; gap: .35rem; color: var(--navy); font-weight: 700; font-size: .86rem; }
-  input, select, textarea { width: 100%; min-width: 0; padding: .72rem .78rem; border: 1.5px solid var(--border); border-radius: 9px; background: #fff; color: var(--text); font: inherit; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid rgba(var(--brand-rgb), .2); border-color: var(--brand); }
-  textarea { resize: vertical; }
-  .field-help { margin: -.45rem 0 .7rem; color: var(--text-soft); font-size: .8rem; }
-  .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
-  .check-option { display: flex; align-items: flex-start; gap: .55rem; padding: .62rem .7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-alt); cursor: pointer; font-weight: 600; line-height: 1.35; }
-  .check-option:hover { border-color: var(--brand); background: #fff; }
-  .check-option input { width: 17px; height: 17px; margin: .08rem 0 0; flex: 0 0 auto; accent-color: var(--brand-dark); }
-  .full-field { margin-top: .9rem; }
-  .submit-button { width: 100%; min-height: 50px; font-size: 1rem; }
-  .reassure { margin: -.55rem 0 0; text-align: center; color: var(--text-soft); font-size: .82rem; }
-  @media (max-width: 640px) {
-    .form-section { grid-template-columns: 32px minmax(0, 1fr); gap: .65rem; }
-    .section-number { width: 28px; height: 28px; font-size: .8rem; }
-    .field-grid, .check-grid { grid-template-columns: 1fr; }
-  }
+  .form-section { padding-top: 1.4rem; border-top: 1px solid var(--navy); }
+  h3, legend { margin-bottom: 1rem; font-size: 1.125rem; font-weight: 620; line-height: 1.35; }
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; align-items: end; }
+  label { display: grid; gap: .4rem; }
+  .help { margin: -.75rem 0 .75rem; }
+  .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+  .check-option { display: flex; align-items: flex-start; gap: .65rem; padding: .5rem 0; font-weight: 400; line-height: 1.4; cursor: pointer; }
+  .check-option:hover { color: var(--brand); }
+  .full-field { margin-top: 1.25rem; }
+  .submit-button { width: 100%; }
+  .reassure { margin: -.75rem 0 0; color: var(--text-soft); font-size: .9375rem; text-align: center; }
+  @media (max-width: 480px) { .field-grid, .check-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -49,8 +49,8 @@ Service and industry pages carry customer-facing aliases in copy and structured 
 ## Conversion system
 
 - Responsive desktop and mobile navigation with direct call and walkthrough actions
-- Mobile persistent conversion bar with separate call and quote choices
-- Three-step quote wizard aligned with Google-listed facility and service types
+- Phone-only call and walkthrough bar that steps aside while a form, the page's own walkthrough button or the footer is on screen
+- Four-step walkthrough form and a short callback form, aligned with Google-listed facility and service types
 - Facility Care Program for explaining delivery, quality control, and accountability
 - Vendor-transition page for organizations actively replacing an incumbent contractor
 - RFP template, vendor scorecard, cost calculator, and buying guides for procurement-stage visitors
@@ -66,11 +66,36 @@ Service and industry pages carry customer-facing aliases in copy and structured 
 | Data-driven industry pages | `src/data/industries.ts` |
 | Google Business service catalog | `src/pages/services/index.astro` |
 | Stadium/event-venue messaging | `src/pages/industries/stadium-event-venue-cleaning.astro` |
-| Colors and global styling | `src/styles/global.css` |
+| Colors, type, buttons and shared layout | `src/styles/global.css` |
+| Header band at the top of each inner page | `src/components/PageHero.astro` |
+| Which photo goes with which service or facility | `src/data/serviceIllustrations.ts` |
+| Service-area map | `src/components/MetroMap.astro`, city positions in `src/data/metroMap.ts` |
+| Sample cleaning schedule on the home page | `src/components/ScopeSheet.astro` |
+| Snow site plan | `src/components/SnowSitePlan.astro` |
+| Logo artwork | `public/images/jsm-logo.svg` and `jsm-logo-reversed.svg` (for dark backgrounds) |
+| Preview card for shared links | `public/og-default.jpg` (1200 × 630) |
 | Header navigation and mobile menu | `src/components/Header.astro` |
-| Mobile conversion bar | `src/components/StickyCall.astro` |
+| Phone call and walkthrough bar | `src/components/StickyCall.astro` |
 | Facility-care positioning and process | `src/pages/facility-care-program.astro` |
 | Vendor transition messaging | `src/pages/switching-cleaning-companies.astro` |
+
+A new city needs an entry in `src/data/locations.ts` and a position in `src/data/metroMap.ts` to appear on the map. Name labels are placed automatically (`src/lib/mapLabels.ts`).
+
+## Design
+
+The look comes from the logo: white, charcoal `#0E1824`, logo blue `#0657C4` and a light concrete grey.
+
+- One typeface, Archivo, served from `public/fonts/`. Headlines use its slightly wider cut, which matches the lettering in the logo.
+- One ornament, the logo's hexagon. It marks list items, scheduled days and cities on the map.
+- Thin rules and white space separate content. Avoid gradients, glows, drop shadows, pill shapes, emoji, all-caps labels above headings and scroll animations.
+- Solid blue is for the main action on a page, an outline for the second one.
+- Number things only when the order matters.
+
+### Photos
+
+The pages use the crops in `src/assets/details/`. They are cut from the originals in `src/assets/illustrations/` to show hands, tools and surfaces, without faces. These images are AI-generated, and the footer says so.
+
+To swap in a real photo, save it over the crop with the same file name and shape (most are 1500 × 1000; `-hero` versions are 1430 × 1100), then rebuild. Remove the notice in `src/components/Footer.astro` once every image is a real photo. The list of photos to take is in `ops/photo-shot-list.md`.
 
 ## Current launch status
 

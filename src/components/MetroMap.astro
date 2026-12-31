@@ -1,0 +1,91 @@
+---
+// The JSM service area, drawn from real county lines and city locations.
+// Every point is a link, but the map is a picture of a list that is also on the
+// page as text, so it stays out of the keyboard and screen-reader order.
+import { url } from '../config';
+import { LOCATIONS } from '../data/locations';
+import { MAP_COUNTY_LINES, MAP_LAND, MAP_POINTS, MAP_VIEW } from '../data/metroMap';
+import { placeLabels, type MapCity } from '../lib/mapLabels';
+
+interface Props {
+  /** Fill the parent edge to edge, cropping the far north and south of the metro. */
+  bleed?: boolean;
+  /** For charcoal backgrounds. */
+  dark?: boolean;
+  /** Slug of one city to call out, on that city's own page. */
+  highlight?: string;
+}
+const { bleed = false, dark = false, highlight } = Astro.props;
+
+const HOME = 'apple-valley';
+const points: MapCity[] = LOCATIONS.filter((l) => MAP_POINTS[l.slug]).map((l) => ({ slug: l.slug, name: l.name, at: MAP_POINTS[l.slug] }));
+const callouts = highlight && highlight !== HOME ? [highlight, HOME] : [HOME];
+
+// Sizes are in map units and match the CSS below. On a phone the map is about half
+// size, so it gets fewer, larger names.
+const labelSets = [
+  {
+    screen: 'large',
+    labels: placeLabels(points, {
+      callouts, size: 12, calloutSize: 15, width: MAP_VIEW.width, notes: { [HOME]: 'JSM headquarters' },
+      names: ['minneapolis', 'st-paul', 'stillwater', 'woodbury', 'maple-grove', 'blaine', 'lakeville', 'chaska', 'plymouth', 'minnetonka', 'anoka', 'white-bear-lake', 'cottage-grove', 'eagan', 'eden-prairie', 'bloomington', 'edina', 'shakopee', 'prior-lake', 'burnsville', 'inver-grove-heights'],
+    }),
+  },
+  {
+    screen: 'small',
+    labels: placeLabels(points, {
+      callouts, size: 19, calloutSize: 22, width: MAP_VIEW.width,
+      names: ['minneapolis', 'st-paul', 'stillwater', 'woodbury', 'maple-grove', 'blaine', 'lakeville', 'chaska'],
+    }),
+  },
+];
+const kind = (slug: string) => (slug === HOME ? 'home' : slug === highlight ? 'here' : undefined);
+const drawn = [...points].sort((a, b) => Number(callouts.includes(a.slug)) - Number(callouts.includes(b.slug)));
+---
+
+<svg class:list={['metro-map', { bleed, dark }]} viewBox={`0 0 ${MAP_VIEW.width} ${MAP_VIEW.height}`} preserveAspectRatio={bleed ? 'xMidYMid slice' : undefined} aria-hidden="true">
+  <defs><path id="hex-mark" d="M0-5 4.33-2.5V2.5L0 5-4.33 2.5V-2.5Z" /></defs>
+  <path class="land" d={MAP_LAND} />
+  <path class="lines" d={MAP_COUNTY_LINES} />
+  {drawn.map((city) => (
+    <a class={kind(city.slug)} href={url(`/locations/${city.slug}`)} tabindex="-1">
+      <title>{city.slug === HOME ? `${city.name}, JSM headquarters` : city.name}</title>
+      <circle class="target" cx={city.at[0]} cy={city.at[1]} r="9" />
+      <use class="mark" href="#hex-mark" transform={`translate(${city.at.join(' ')})${callouts.includes(city.slug) ? ' scale(2)' : ''}`} />
+      {labelSets.map(({ screen, labels }) => labels.filter((label) => label.slug === city.slug).map((label) => (
+        <text class={screen} x={label.x.toFixed(1)} y={label.y.toFixed(1)} text-anchor={label.anchor}>
+          {label.name}{label.note && <tspan x={label.x.toFixed(1)} dy="14.4">{label.note}</tspan>}
+        </text>
+      )))}
+    </a>
+  ))}
+</svg>
+
+<style>
+  .metro-map { width: 100%; height: auto; }
+  .metro-map.bleed { position: absolute; inset: 0; height: 100%; }
+  .land { fill: var(--map-land, #fff); stroke: var(--map-line, #aeb8c2); stroke-width: 1; }
+  .lines { fill: none; stroke: var(--map-line, #aeb8c2); stroke-width: 1; }
+  .target { fill: transparent; }
+  .mark { fill: var(--brand); }
+  text { fill: var(--map-text, var(--text-soft)); font-size: 12px; font-weight: 500; paint-order: stroke; stroke: var(--map-land, #fff); stroke-width: 3px; stroke-linejoin: round; }
+  a:hover text { fill: var(--navy); }
+  a:hover .mark { fill: var(--navy); }
+  .small { display: none; }
+  .home .mark { fill: var(--navy); }
+  .home text, .here text { fill: var(--navy); font-size: 15px; font-weight: 640; }
+  .here text { fill: var(--brand-dark); }
+  tspan { font-size: 12px; font-weight: 500; }
+  .dark .land { fill: #1a2735; stroke: #415063; }
+  .dark .lines { stroke: #415063; }
+  .dark text { fill: var(--text-on-dark); stroke: #1a2735; }
+  .dark .mark { fill: var(--brand-bright); }
+  .dark a:hover .mark, .dark .home .mark { fill: #fff; }
+  .dark a:hover text, .dark .home text { fill: #fff; }
+  @media (max-width: 640px) {
+    .large { display: none; }
+    .small { display: inline; }
+    text { font-size: 19px; stroke-width: 4px; }
+    .home text, .here text { font-size: 22px; }
+  }
+</style>

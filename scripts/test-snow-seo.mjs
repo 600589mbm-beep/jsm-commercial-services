@@ -10,7 +10,7 @@ const htmlPath = (route) => resolve(dist, route.replace(/^\//,'') + (route.endsW
 const page = (route) => readFileSync(htmlPath(route), 'utf8');
 const meta = (html, name) => html.match(new RegExp(`<meta[^>]+name=["']${name}["'][^>]+content=["']([^"']*)`, 'i'))?.[1] || '';
 const title = (html) => html.match(/<title>([^<]*)<\/title>/i)?.[1] || '';
-const h1 = (html) => html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim() || '';
+const h1 = (html) => html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g,' ').replace(/&(?:amp|#38);/g,'&').replace(/\s+/g,' ').trim() || '';
 const canonical = (html) => html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)/i)?.[1] || html.match(/<link[^>]+href=["']([^"']*)["'][^>]+rel=["']canonical["']/i)?.[1] || '';
 
 mkdirSync('qa-artifacts',{recursive:true});

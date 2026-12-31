@@ -11,7 +11,13 @@ export const BUSINESS = {
     width: 1179,
     height: 563,
     icon: '/favicon-jsm.svg',
+    // Vector artwork used on the pages. The PNG above stays for search
+    // engines, email and anything else that needs a bitmap.
+    vector: '/images/jsm-logo.svg',
+    vectorReversed: '/images/jsm-logo-reversed.svg',
   },
+  // Preview card shown when a page is shared by email, text or LinkedIn.
+  shareImage: { src: '/og-default.jpg', width: 1200, height: 630 },
   legalName: 'JSM Commercial Services LLC',
   website: 'https://jsmcommercialservice.com',
   tagline: 'Commercial Cleaning & Janitorial Services in the Twin Cities Metro',

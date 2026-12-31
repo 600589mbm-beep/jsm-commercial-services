@@ -1,56 +1,52 @@
 ---
+// Right half of the home hero: the building, with the start of a cleaning plan set
+// into the lower-left corner. The step echoes the notch in the logo hexagon.
+import { Picture } from 'astro:assets';
+import hero from '../assets/details/hero-entrance.jpg';
 import { url } from '../config';
+
+const plan = [
+  ['Your property', 'Type, size and spaces'],
+  ['Your schedule', '1–7 days per week'],
+  ['Your priorities', 'Scope, RFP and walkthrough'],
+];
 ---
-<aside class="facility-visual" aria-label="Illustration of a building-specific JSM cleaning plan">
-  <div class="visual-glow" aria-hidden="true"></div>
-  <div class="floating-chip chip-schedule"><span aria-hidden="true">◷</span><strong>1–7 days / week</strong></div>
-  <div class="floating-chip chip-scope"><span aria-hidden="true">✓</span><strong>Written scope</strong></div>
-  <div class="visual-card">
-    <div class="visual-head">
-      <span class="visual-mark">JSM</span>
-      <div><small>FACILITY CARE PLAN</small><strong>Built around your property</strong></div>
-      <span class="status-dot" aria-label="Local service"></span>
-    </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 560 320" role="img">
-        <defs>
-          <linearGradient id="ground" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--brand-border)"/><stop offset="1" stop-color="var(--brand-tint)"/></linearGradient>
-          <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--navy-raised)"/><stop offset="1" stop-color="var(--navy)"/></linearGradient>
-          <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--brand)"/><stop offset="1" stop-color="var(--navy-raised)"/></linearGradient>
-          <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="var(--navy)" flood-opacity=".16"/></filter>
-        </defs>
-        <path d="M42 250 284 132 516 239 277 306Z" fill="url(#ground)"/>
-        <g filter="url(#shadow)">
-          <path d="m112 231 151 53V103L112 57Z" fill="url(#front)"/>
-          <path d="m263 103 166-60v176l-166 65Z" fill="url(#side)"/>
-          <path d="M112 57 280 10l149 33-166 60Z" fill="var(--brand-tint)"/>
-        </g>
-        <g fill="var(--brand-light)"><path d="m137 91 31 10v32l-31-10Z"/><path d="m188 108 31 10v32l-31-10Z"/><path d="m137 140 31 10v32l-31-10Z"/><path d="m188 157 31 10v32l-31-10Z"/><path d="m137 189 31 10v32l-31-10Z"/><path d="m188 206 31 10v32l-31-10Z"/></g>
-        <g fill="var(--brand-border)"><path d="m292 112 38-14v33l-38 14Z"/><path d="m356 89 38-14v33l-38 14Z"/><path d="m292 166 38-14v33l-38 14Z"/><path d="m356 143 38-14v33l-38 14Z"/><path d="m292 220 38-14v33l-38 14Z"/></g>
-        <path d="m356 195 38-14v48l-38 15Z" fill="var(--navy)"/>
-        <g fill="none" stroke="var(--brand)" stroke-linecap="round" stroke-width="5"><path d="M63 247c31-42 56-54 87-57" stroke-dasharray="4 12"/><path d="M420 245c33-14 56-28 73-57" stroke-dasharray="4 12"/></g>
-        <g><circle cx="70" cy="198" r="21" fill="var(--brand-light)"/><path d="M70 218v29" stroke="var(--brand)" stroke-width="6"/><circle cx="482" cy="184" r="24" fill="var(--brand-light)"/><path d="M482 208v38" stroke="var(--brand)" stroke-width="7"/></g>
-        <g transform="translate(437 71)"><circle cx="34" cy="34" r="34" fill="#fff" stroke="var(--brand-tint)"/><path d="M20 35l9 9 19-23" fill="none" stroke="var(--brand)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></g>
-      </svg>
-      <div class="scene-label scene-label-a"><span>PROPERTY</span><strong>Spaces & surfaces</strong></div>
-      <div class="scene-label scene-label-b"><span>SCHEDULE</span><strong>Days & timing</strong></div>
-    </div>
-    <div class="visual-body">
-      <div class="visual-kicker"><span></span>YOUR PLAN STARTS HERE</div>
-      <h2>One building.<br />Every detail considered.</h2>
-      <div class="plan-list">
-        <div><span>01</span><p><small>Your property</small><strong>Type, size & spaces</strong></p><i aria-hidden="true">⌂</i></div>
-        <div><span>02</span><p><small>Your schedule</small><strong>1–7 days per week</strong></p><i aria-hidden="true">◷</i></div>
-        <div><span>03</span><p><small>Your priorities</small><strong>Scope, RFP & walkthrough</strong></p><i aria-hidden="true">≡</i></div>
-      </div>
-      <a class="visual-action" href={url('/quote')}>Build your request <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</aside>
+
+<div class="hero-media">
+  <Picture
+    src={hero}
+    alt="A squeegee clearing water from the glass entrance doors of an office building."
+    formats={['avif', 'webp']}
+    widths={[480, 720, 960, 1344]}
+    sizes="(max-width: 960px) 100vw, 55vw"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <aside class="plan" aria-label="What your cleaning plan is built from">
+    <h2>Your facility care plan</h2>
+    <dl>
+      {plan.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
+    </dl>
+    <a class="link" href={url('/quote')}>Build your request</a>
+  </aside>
+</div>
 
 <style>
-  .facility-visual{position:relative;isolation:isolate;min-width:0;padding:1.2rem .4rem 1.2rem 1rem}.visual-glow{position:absolute;z-index:-2;width:82%;aspect-ratio:1;right:-8%;top:2%;border-radius:50%;background:radial-gradient(circle,rgba(var(--brand-light-rgb), 0.302) 0,rgba(var(--brand-light-rgb), 0.184) 38%,transparent 70%);filter:blur(12px)}.visual-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--brand-border);border-radius:24px;box-shadow:0 34px 90px rgba(var(--navy-rgb), .14),0 8px 28px rgba(var(--navy-rgb), .08);transform:rotate(.7deg)}.visual-card:before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px #ffffffd6}.visual-head{min-height:74px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.85rem;padding:1rem 1.25rem;border-bottom:1px solid var(--brand-soft)}.visual-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--navy);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.02em}.visual-head div{display:grid;gap:.15rem}.visual-head small{font-size:.52rem;letter-spacing:.13em;color:var(--text-soft);font-weight:800}.visual-head strong{font-size:.8rem;color:var(--navy)}.status-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 6px rgba(var(--brand-rgb), 0.094)}.scene{position:relative;min-height:245px;padding:.3rem 1rem 0;background:linear-gradient(145deg,var(--bg-alt) 0%,var(--brand-soft) 58%,var(--brand-border) 100%);overflow:hidden}.scene:before,.scene:after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(var(--brand-rgb), 0.039) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--brand-rgb), 0.039) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}.scene:after{background:radial-gradient(circle at 82% 20%,#fff9 0 6%,transparent 7%),radial-gradient(circle at 12% 24%,#fff7 0 4%,transparent 5%);mask-image:none}.scene svg{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:250px}.scene-label{position:absolute;z-index:2;display:grid;gap:.05rem;padding:.45rem .6rem;border:1px solid #ffffffaa;border-radius:9px;background:#fffffff2;box-shadow:0 8px 22px rgba(var(--navy-rgb), 0.125)}.scene-label span{font-size:.45rem;letter-spacing:.12em;color:var(--text-soft);font-weight:800}.scene-label strong{font-size:.62rem;color:var(--navy-raised)}.scene-label-a{left:8%;top:15%}.scene-label-b{right:7%;bottom:14%}.visual-body{padding:1.45rem 1.6rem 1.55rem}.visual-kicker{display:flex;align-items:center;gap:.5rem;font-size:.55rem;letter-spacing:.14em;color:var(--text-soft);font-weight:800}.visual-kicker span{width:22px;height:2px;background:var(--brand)}.visual-body h2{font-size:clamp(1.55rem,2.2vw,1.9rem);line-height:1.08;letter-spacing:-.04em;margin:.75rem 0 1.1rem}.plan-list{border-top:1px solid var(--brand-soft)}.plan-list>div{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.72rem 0;border-bottom:1px solid var(--brand-soft)}.plan-list>div>span{font-size:.56rem;color:var(--text-soft);font-weight:800}.plan-list p{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center;margin:0}.plan-list small{font-size:.65rem;color:var(--text-soft)}.plan-list strong{font-size:.72rem;color:var(--navy);text-align:right}.plan-list i{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--bg-alt);color:var(--brand);font-size:.76rem;font-style:normal}.visual-action{display:flex;justify-content:space-between;align-items:center;margin-top:.95rem;padding:.9rem 1rem;border-radius:10px;background:linear-gradient(135deg,var(--brand-soft),var(--bg-alt));color:var(--brand-dark);text-decoration:none;font-size:.82rem;font-weight:800;transition:transform .2s,box-shadow .2s}.visual-action:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(var(--navy-rgb), 0.125)}.floating-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:.45rem;padding:.62rem .75rem;border:1px solid var(--brand-border);border-radius:999px;background:#fffffff4;box-shadow:0 12px 30px rgba(var(--navy-rgb), .12);backdrop-filter:blur(8px);font-size:.64rem;color:var(--navy-raised)}.floating-chip span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:.68rem}.floating-chip strong{font-weight:800}.chip-schedule{left:-1.2rem;top:25%}.chip-scope{right:-1.35rem;top:62%}
-  @media(max-width:950px){.facility-visual{padding-left:0}.floating-chip{display:none}.visual-card{transform:none}.scene{min-height:220px}}
-  @media(max-width:700px){.facility-visual{padding:0;margin-top:.7rem}.visual-card{border-radius:19px}.visual-head{min-height:64px;padding:.8rem 1rem}.visual-mark{width:38px;height:38px}.scene{min-height:185px;padding:0 .4rem}.scene svg{max-height:190px}.scene-label{display:none}.visual-body{padding:1.15rem}.visual-body h2{font-size:1.5rem}.plan-list p{grid-template-columns:1fr}.plan-list strong{text-align:left}.plan-list i{display:none}}
-  @media(prefers-reduced-motion:reduce){.visual-action{transition:none}.visual-action:hover{transform:none}}
+  .hero-media { position: relative; min-width: 0; }
+  .hero-media :global(picture), .hero-media :global(img) { display: block; width: 100%; height: 100%; }
+  .hero-media :global(img) { position: absolute; inset: 0; object-fit: cover; object-position: 30% 22%; }
+  .plan { position: absolute; left: 0; bottom: 0; width: min(27rem, 68%); padding: 1.9rem 2.25rem .9rem 0; background: #fff; }
+  .plan h2 { font-size: 1.25rem; font-stretch: 106%; letter-spacing: -.006em; }
+  dl { margin: 1rem 0 0; border-top: 1px solid var(--navy); }
+  dl > div { display: grid; grid-template-columns: 7.6rem 1fr; gap: .75rem; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+  dt { color: var(--text-soft); }
+  dd { margin: 0; color: var(--navy); font-weight: 600; }
+  .link { display: inline-block; margin: 1rem 0 .5rem; }
+  @media (max-width: 960px) {
+    .hero-media :global(picture) { position: relative; display: block; height: clamp(15rem, 58vw, 30rem); overflow: hidden; }
+    /* Slightly wider than the screen, so the picture ends on the dark door frame and not on a pale pane. */
+    .hero-media :global(img) { width: 107%; max-width: none; object-position: 50% 14%; }
+    .plan { position: static; width: auto; padding: 1.75rem var(--gutter) .5rem; }
+  }
 </style>

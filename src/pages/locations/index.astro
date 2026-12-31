@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
+import PageHero from '../../components/PageHero.astro';
+import MetroMap from '../../components/MetroMap.astro';
 import { BUSINESS, url } from '../../config';
 import { LOCATIONS } from '../../data/locations';
 
@@ -12,35 +14,25 @@ const otherLocations = LOCATIONS.filter((location) => location.slug !== 'apple-v
   title={`Commercial Cleaning Service Areas | Twin Cities, MN | ${BUSINESS.shortName}`}
   description={`JSM provides commercial cleaning and janitorial services from Apple Valley across ${LOCATIONS.length} Twin Cities communities. Explore local service pages and request a free walkthrough.`}
 >
-  <section class="locations-hero">
-    <div class="container">
-      <nav class="crumbs dark"><a href={url('/')}>Home</a> / Locations</nav>
-      <p class="eyebrow">Twin Cities commercial cleaning coverage</p>
-      <h1>Commercial Cleaning &amp; Janitorial Service Areas</h1>
-      <p>
-        JSM is headquartered in Apple Valley and serves offices, clinics, retail, warehouses,
-        schools, and other commercial facilities throughout the Minneapolis–St. Paul metro.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={url('/quote')}>Request a Free Facility Walkthrough</a>
-        <a class="btn btn-outline" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
-      </div>
-    </div>
-  </section>
+  <PageHero title="Commercial Cleaning & Janitorial Service Areas" crumbs={[['Home', '/'], ['Locations', null]]}>
+    <p>
+      JSM is headquartered in Apple Valley and serves offices, clinics, retail, warehouses,
+      schools, and other commercial facilities throughout the Minneapolis–St. Paul metro.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={url('/quote')}>Request a Free Facility Walkthrough</a>
+      <a class="btn btn-outline" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
+    </Fragment>
+    <div class="hero-map" slot="media"><MetroMap bleed dark /></div>
+  </PageHero>
 
   <section class="section">
     <div class="container">
-      <a class="home-base-card" href={url(`/locations/${appleValley.slug}`)}>
-        <div>
-          <p class="label">JSM home base</p>
-          <h2>Commercial Cleaning in Apple Valley, MN</h2>
-          <p>{appleValley.blurb} Explore recurring janitorial, office cleaning, medical-office cleaning, floor care, day porter, and other local facility services.</p>
-        </div>
-        <span>View Apple Valley services →</span>
-      </a>
-
-      <div class="section-head locations-head">
-        <p class="eyebrow navy">Metro coverage</p>
+      <article class="card home-base">
+        <h2><a href={url(`/locations/${appleValley.slug}`)}>Commercial Cleaning in Apple Valley, MN</a></h2>
+        <p class="lead">{appleValley.blurb} Explore recurring janitorial, office cleaning, medical-office cleaning, floor care, day porter, and other local facility services.</p>
+      </article>
+      <div class="section-head with-aside">
         <h2>Explore Commercial Cleaning Near Your Facility</h2>
         <p>Choose a city for local service information, available cleaning programs, nearby coverage, and a facility walkthrough request.</p>
       </div>
@@ -55,16 +47,15 @@ const otherLocations = LOCATIONS.filter((location) => location.slug !== 'apple-v
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container support-layout">
+  <section class="section band-ink">
+    <div class="container columns">
+      <h2>Managing more than one Twin Cities location?</h2>
       <div>
-        <p class="eyebrow navy">Regional facility support</p>
-        <h2>Managing more than one Twin Cities location?</h2>
-        <p>JSM can create a shared cleaning standard with site-specific schedules and requirements for each facility.</p>
-      </div>
-      <div class="support-actions">
-        <a class="btn btn-navy" href={url('/facility-care-program')}>Explore Multi-Site Facility Care</a>
-        <a class="btn btn-primary" href={url('/janitorial-contracts')}>Review Janitorial Contracts</a>
+        <p class="lead">JSM can create a shared cleaning standard with site-specific schedules and requirements for each facility.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/facility-care-program')}>Explore Multi-Site Facility Care</a>
+          <a class="btn btn-outline" href={url('/janitorial-contracts')}>Review Janitorial Contracts</a>
+        </div>
       </div>
     </div>
   </section>
@@ -73,23 +64,14 @@ const otherLocations = LOCATIONS.filter((location) => location.slug !== 'apple-v
 </Base>
 
 <style>
-  .locations-hero { padding: 4.8rem 0; color: #fff; background: linear-gradient(145deg, var(--navy-dark), var(--navy) 65%, var(--navy-raised)); }
-  .crumbs.dark, .crumbs.dark a { color: var(--text-on-dark); }
-  .eyebrow { color: var(--brand-light); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-  .eyebrow.navy { color: var(--brand-dark); }
-  .locations-hero h1 { color: #fff; }
-  .locations-hero p:last-of-type { color: var(--brand-border); max-width: 760px; font-size: 1.08rem; }
-  .actions, .support-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.5rem; }
-  .home-base-card { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-bottom: 3rem; padding: 2rem; border-radius: 16px; color: #fff; background: linear-gradient(120deg, var(--brand-dark), var(--navy)); text-decoration: none; box-shadow: var(--shadow-lift); }
-  .home-base-card h2 { color: #fff; }
-  .home-base-card p:not(.label) { color: var(--brand-border); margin-bottom: 0; max-width: 780px; }
-  .home-base-card .label { color: var(--brand-light); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .home-base-card > span { color: var(--brand-light); font-weight: 800; white-space: nowrap; }
-  .locations-head { margin-top: 1rem; }
-  .support-layout { display: flex; justify-content: space-between; align-items: center; gap: 3rem; }
-  .support-layout > div:first-child { max-width: 680px; }
-  @media (max-width: 760px) {
-    .home-base-card, .support-layout { flex-direction: column; align-items: flex-start; }
-    .home-base-card > span { white-space: normal; }
+  .hero-map { position: relative; height: 100%; min-height: max(36rem, 34vw); }
+  .home-base { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 1rem clamp(3rem, 7vw, 6rem); margin-bottom: var(--section); padding-bottom: 0; }
+  .home-base h2 a { color: inherit; text-decoration: none; }
+  .home-base h2 a::after { content: ''; position: absolute; inset: 0; }
+  .home-base:hover h2 a { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; }
+  .actions { margin-top: 1.75rem; }
+  @media (max-width: 960px) {
+    .hero-map { min-height: 0; aspect-ratio: 1.12; }
+    .home-base { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
+import PageHero from '../../components/PageHero.astro';
 import { BUSINESS, url } from '../../config';
-import { INDUSTRIES, INDUSTRY_ICONS } from '../../data/industries';
+import { INDUSTRIES } from '../../data/industries';
 import { breadcrumbList } from '../../lib/breadcrumbs';
 
 const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
@@ -15,61 +16,50 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
   title={`Commercial Cleaning by Facility Type | Twin Cities, MN | ${BUSINESS.shortName}`}
   description={`Commercial cleaning for gyms, schools, offices, clinics, retail, shopping centers, multi-tenant buildings, warehouses, stadiums, and event venues across the Twin Cities.`}
 >
-  <section class="industries-hero">
-    <div class="container">
-      <nav class="crumbs dark"><a href={url('/')}>Home</a> / Industries</nav>
-      <p class="eyebrow">Facility-specific commercial cleaning</p>
-      <h1>Industries &amp; Facilities JSM Serves</h1>
-      <p>
-        Different facilities require different schedules, products, equipment, access procedures,
-        and quality checks. JSM builds the written scope around how the property is actually used.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={url('/quote')}>Request a Free Facility Walkthrough</a>
-        <a class="btn btn-outline" href={url('/services')}>Explore All Services</a>
-      </div>
-    </div>
-  </section>
+  <PageHero title="Industries & Facilities JSM Serves" crumbs={[['Home', '/'], ['Industries', null]]} photo="retail">
+    <p>
+      Different facilities require different schedules, products, equipment, access procedures,
+      and quality checks. JSM builds the written scope around how the property is actually used.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={url('/quote')}>Request a Free Facility Walkthrough</a>
+      <a class="btn btn-outline" href={url('/services')}>Explore All Services</a>
+    </Fragment>
+  </PageHero>
 
   <section class="section">
     <div class="container">
-      <div class="section-head wide">
-        <p class="eyebrow navy">Commercial cleaning applications</p>
+      <div class="section-head with-aside">
         <h2>Find the plan closest to your facility</h2>
         <p>Each page explains facility-specific risks, common scope items, related services, and questions to resolve before pricing.</p>
       </div>
       <div class="grid grid-3">
         {INDUSTRIES.map((industry) => (
           <article class="card">
-            <span class="icon">{INDUSTRY_ICONS[industry.slug]}</span>
             <h3><a href={url(`/industries/${industry.slug}`)}>{industry.name}</a></h3>
             <p>{industry.short}</p>
           </article>
         ))}
-        <article class="card featured-card">
-          <span class="icon">🏟️</span>
+        <article class="card">
           <h3><a href={url('/industries/stadium-event-venue-cleaning')}>Stadium &amp; Event Venue Cleaning</a></h3>
           <p>Pre-event, during-event, post-event, and scheduled facility cleaning based on the venue calendar and available staffing capacity.</p>
         </article>
         <article class="card">
-          <span class="icon">🏥</span>
           <h3><a href={url('/services/medical-office-cleaning')}>Medical Office &amp; Clinic Cleaning</a></h3>
           <p>Protocol-driven commercial cleaning for clinics, dental practices, outpatient facilities, waiting rooms, and exam areas.</p>
         </article>
         <article class="card">
-          <span class="icon">🏭</span>
           <h3><a href={url('/services/industrial-warehouse-cleaning')}>Warehouse &amp; Industrial Cleaning</a></h3>
           <p>Floor scrubbing, high dusting, office-area janitorial, restrooms, breakrooms, and shift-aware commercial cleaning.</p>
         </article>
         <article class="card">
-          <span class="icon">📦</span>
           <h3><a href={url('/services/commercial-move-out-cleaning')}>Commercial Move-Out Cleaning</a></h3>
-          <p>Vacant office, retail-suite, managed-property, make-ready, and tenant-turnover cleaning—not residential housekeeping.</p>
+          <p>Vacant office, retail-suite, managed-property, make-ready, and tenant-turnover cleaning. Commercial properties only, not residential housekeeping.</p>
         </article>
       </div>
-      <p class="not-listed">
-        Don’t see your facility type? JSM reviews commercial properties through a free walkthrough—
-        <a href={url('/quote')}>tell us what you manage</a> or call {BUSINESS.phone}.
+      <p class="not-listed lead">
+        Don’t see your facility type? JSM reviews commercial properties through a free walkthrough.
+        <a href={url('/quote')}>Tell us what you manage</a> or call {BUSINESS.phone}.
       </p>
     </div>
   </section>
@@ -78,14 +68,5 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
 </Base>
 
 <style>
-  .industries-hero { padding: 4.9rem 0; color: #fff; background: linear-gradient(145deg, var(--navy-dark), var(--navy) 65%, var(--navy-raised)); }
-  .crumbs.dark, .crumbs.dark a { color: var(--text-on-dark); }
-  .eyebrow { color: var(--brand-light); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-  .eyebrow.navy { color: var(--brand-dark); }
-  .industries-hero h1 { color: #fff; font-size: clamp(2.5rem, 5vw, 4.15rem); }
-  .industries-hero p:last-of-type { color: var(--brand-border); max-width: 780px; font-size: 1.08rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.7rem; }
-  .wide { max-width: 860px; }
-  .featured-card { border-color: rgba(var(--brand-rgb), .45); background: linear-gradient(145deg, rgba(var(--brand-rgb), .07), #fff); }
-  .not-listed { margin-top: 2.5rem; text-align: center; color: var(--text-soft); }
+  .not-listed { max-width: 44rem; margin-top: 1rem; }
 </style>

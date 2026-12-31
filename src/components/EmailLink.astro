@@ -1,0 +1,14 @@
+---
+// An email address as a link. If it has to wrap on a small screen it breaks after
+// the @ rather than in the middle of a word.
+interface Props {
+  address: string;
+  subject?: string;
+  class?: string;
+}
+const { address, subject, class: className } = Astro.props;
+const [name, domain] = address.split('@');
+const href = `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+---
+
+<a class={className} href={href}>{name}@<wbr />{domain}</a>

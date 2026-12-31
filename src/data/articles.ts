@@ -199,10 +199,10 @@ export const ARTICLES: Article[] = [
         h: 'Which one do you need?',
         ps: ['Most facilities need both — and they\'re cheapest bought together:'],
         list: [
-          'Office or clinic open 5+ days a week → recurring janitorial, plus quarterly floor and carpet care',
-          'Just finished a build-out or remodel → post-construction commercial cleaning, then a janitorial program',
-          'Floors look dull but the building is otherwise maintained → one-time strip-and-wax or carpet extraction',
-          'No cleaning vendor at all → start with a janitorial scope and add specialty services on a calendar',
+          'Office or clinic open 5+ days a week: recurring janitorial, plus quarterly floor and carpet care',
+          'Just finished a build-out or remodel: post-construction commercial cleaning, then a janitorial program',
+          'Floors look dull but the building is otherwise maintained: one-time strip-and-wax or carpet extraction',
+          'No cleaning vendor at all: start with a janitorial scope and add specialty services on a calendar',
         ],
       },
       {

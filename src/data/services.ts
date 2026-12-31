@@ -1,18 +1,3 @@
-export const SERVICE_ICONS: Record<string, string> = {
-  'office-cleaning': '🏢',
-  'janitorial-services': '🧹',
-  'floor-care': '✨',
-  'carpet-cleaning': '🧼',
-  'window-cleaning': '🪟',
-  'disinfection-services': '🧴',
-  'post-construction-cleaning': '🏗️',
-  'commercial-move-out-cleaning': '📦',
-  'day-porter-services': '🛎️',
-  'medical-office-cleaning': '🏥',
-  'industrial-warehouse-cleaning': '🏭',
-  'snow-removal': '❄️',
-};
-
 export interface Service {
   slug: string;
   name: string;
@@ -249,3 +234,9 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+/** Other names customers use for a service, leaving out any that only repeat its own name. */
+export function otherNames(service: Service): string[] {
+  const plain = (text: string) => text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]+/g, ' ').trim();
+  return (service.aliases ?? []).filter((alias) => plain(alias) !== plain(service.name)).map((alias) => alias.toLowerCase());
+}
