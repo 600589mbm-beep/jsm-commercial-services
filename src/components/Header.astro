@@ -70,7 +70,7 @@ const current = navItems.filter((item) => under(item.href)).sort((a, b) => b.hre
   .jsm-utility { background: var(--navy); color: var(--text-on-dark); font-size: .9375rem; line-height: 1.3; }
   .jsm-utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: var(--utility-h); }
   .jsm-utility p { margin: 0; }
-  .jsm-utility-contact { display: flex; gap: 1.75rem; white-space: nowrap; }
+  .jsm-utility-contact { display: flex; align-items: center; gap: 1.75rem; white-space: nowrap; }
   .jsm-utility a { color: #fff; font-weight: 620; text-decoration: none; }
   .jsm-utility a:hover { text-decoration: underline; }
   .jsm-utility a:focus-visible { outline-color: #fff; }
@@ -110,9 +110,11 @@ const current = navItems.filter((item) => under(item.href)).sort((a, b) => b.hre
     .jsm-utility-contact span { display: none; }
   }
   @media (max-width: 640px) {
-    /* The bar at the bottom of the screen already carries the phone number. */
-    .jsm-header { --utility-h: 0rem; }
-    .jsm-utility { display: none; }
+    /* Hours and the phone number, so calling is one tap from the first screen. */
+    .jsm-utility p:first-child { display: none; }
+    .jsm-utility-contact { flex: 1; justify-content: space-between; }
+    .jsm-utility-contact span { display: inline; }
+    .jsm-utility a { display: flex; align-items: center; min-height: var(--utility-h); }
     .jsm-menu-panel nav, .jsm-menu-actions { grid-template-columns: 1fr; }
     .jsm-menu-panel { min-height: calc(100dvh - var(--header-h)); border-bottom: 0; }
   }
