@@ -24,14 +24,14 @@ const CRITERIA = [
   title={`Cleaning Vendor Comparison Sheet (Score 3 Bids) | ${BUSINESS.name}`}
   description={`Free vendor comparison scorecard: rate up to three commercial cleaning bids on the 12 criteria that predict service quality. Printable + PDF.`}
 >
-  <section class="section">
-    <div class="container article">
+  <section class="section template">
+    <div class="container"><div class="article">
       <nav class="crumbs noprint">
         <a href={url('/')}>Home</a> / <a href={url('/resources')}>Resources</a> /
         <a href={url('/resources/templates')}>Templates</a> / Vendor Comparison
       </nav>
       <h1>Cleaning Vendor Comparison Sheet</h1>
-      <p class="noprint">
+      <p class="lead noprint">
         Score each bidder 0–2 on every row (0 = no/unclear, 1 = partial, 2 = yes, verified).
         Anything scored 0 on rows 1–4 is a walk-away, not a discount. Pairs with our
         <a href={url('/resources/how-to-choose-commercial-cleaning-company')}>10-questions vetting guide</a>.
@@ -57,11 +57,13 @@ const CRITERIA = [
           </tr>
         </table>
       </TemplatePage>
-    </div>
+    </div></div>
   </section>
   <CTA heading="Add JSM to your comparison — request a free walkthrough" />
 </Base>
 
 <style>
-  .article { max-width: 880px; }
+  .template { padding-top: clamp(2.25rem, 4.5vw, 4rem); }
+  .article { max-width: 54rem; }
+  .lead { margin-top: 1.25rem; color: var(--text-soft); }
 </style>

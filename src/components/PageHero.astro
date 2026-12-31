@@ -1,0 +1,87 @@
+---
+// Top of every inner page: charcoal, copy on the left, and on the right a photo, a
+// white sheet that steps up out of the page below, or both. Same move as the home hero.
+import { Picture } from 'astro:assets';
+import SnowSitePlan from './SnowSitePlan.astro';
+import { url } from '../config';
+import { SERVICE_ILLUSTRATIONS, type IllustrationKey } from '../data/serviceIllustrations';
+
+interface Props {
+  title: string;
+  /** Label and path for each step. Leave the path null for the current page. */
+  crumbs: [label: string, path: string | null][];
+  photo?: IllustrationKey;
+  sheetTitle?: string;
+  items?: string[];
+  /** Puts the snow site plan in the sheet. */
+  sitePlan?: boolean;
+}
+
+const { title, crumbs, photo, sheetTitle, items, sitePlan = false } = Astro.props;
+const image = photo && SERVICE_ILLUSTRATIONS[photo];
+const hasSheet = Boolean(items?.length || sitePlan || Astro.slots.has('sheet'));
+const hasMedia = Boolean(image || hasSheet || Astro.slots.has('media'));
+---
+
+<section class:list={['page-hero', { 'has-media': hasMedia, 'has-photo': image, 'has-sheet': hasSheet }]}>
+  <div class="page-hero-copy">
+    <nav class="crumbs dark" aria-label="Breadcrumb">
+      {crumbs.map(([label, path], i) => (
+        <>{i > 0 && <span aria-hidden="true"> / </span>}{path ? <a href={url(path)}>{label}</a> : <span aria-current="page">{label}</span>}</>
+      ))}
+    </nav>
+    <h1>{title}</h1>
+    {Astro.slots.has('default') && <div class="lead"><slot /></div>}
+    {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+    <slot name="note" />
+  </div>
+  {hasMedia && (
+    <div class="page-hero-media">
+      {image && <Picture src={image.hero ?? image.image} alt={image.alt} formats={['avif', 'webp']} widths={[480, 760, 1100, 1500]} sizes="(max-width: 960px) 100vw, 52vw" loading="eager" fetchpriority="high" decoding="async" />}
+      <slot name="media" />
+      {hasSheet && (
+        <aside class="sheet">
+          {sheetTitle && <h2>{sheetTitle}</h2>}
+          {items && <ul class="checklist">{items.map((item) => <li>{item}</li>)}</ul>}
+          {sitePlan && <SnowSitePlan />}
+          <slot name="sheet" />
+        </aside>
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .page-hero { display: grid; grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, calc(var(--max) * .53)) minmax(0, calc(var(--max) * .47)) minmax(var(--gutter), 1fr); background: var(--navy); color: var(--text-on-dark); }
+  .page-hero-copy { grid-column: 2 / 4; padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(3rem, 6vw, 5.25rem); }
+  .has-media .page-hero-copy { grid-column: 2; align-self: center; padding-right: clamp(2rem, 4vw, 4rem); }
+  h1 { max-width: 48rem; color: #fff; font-size: clamp(min(2.1rem, 9.2vw), 3.9vw, 3.35rem); }
+  .lead { max-width: 40rem; margin-top: 1.4rem; }
+  .lead :global(strong) { color: #fff; }
+  .actions { margin-top: 2rem; }
+  .page-hero-copy :global(.phone-link) { color: #fff; font-weight: 600; }
+  .page-hero-copy :global(.hero-note) { max-width: 38rem; margin: 1.75rem 0 0; font-size: .9375rem; }
+
+  .page-hero-media { position: relative; grid-column: 3 / -1; min-width: 0; }
+  .has-photo .page-hero-media { display: flex; align-items: flex-end; min-height: 34rem; }
+  .page-hero-media > :global(picture), .page-hero-media > :global(picture > img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .sheet { padding: 1.9rem 2.25rem 1rem; background: #fff; color: var(--text); }
+  .sheet h2 { margin-bottom: 1rem; font-size: 1.25rem; font-stretch: 106%; letter-spacing: -.006em; }
+  .sheet .checklist li:last-child { border-bottom: 0; }
+  .sheet :global(p) { color: var(--text-soft); }
+  /* However long the list, some of the photo always shows above it. */
+  .has-photo .sheet { position: relative; width: min(27rem, 78%); margin-top: 13rem; }
+  /* No photo: the sheet holds the column and still touches the page below. */
+  .has-sheet:not(.has-photo) .page-hero-media { grid-column: 3; display: flex; align-items: flex-end; padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .has-sheet:not(.has-photo) .sheet { width: 100%; }
+
+  @media (max-width: 960px) {
+    .page-hero { display: flex; flex-direction: column; }
+    .page-hero-copy, .has-media .page-hero-copy { padding-inline: var(--gutter); }
+    .has-photo .page-hero-media { display: block; min-height: 0; }
+    .page-hero-media > :global(picture) { position: relative; display: block; height: clamp(14rem, 56vw, 28rem); }
+    .has-sheet:not(.has-photo) .page-hero-media { padding: 0; }
+    .sheet, .has-photo .sheet { width: auto; margin: 0; padding: 1.75rem var(--gutter) .5rem; }
+  }
+</style>

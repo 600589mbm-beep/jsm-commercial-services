@@ -20,7 +20,8 @@ const {
 
 const canonical = new URL(Astro.url.pathname, BUSINESS.website);
 const homepage = new URL('/', BUSINESS.website).href;
-const ogImage = new URL(url(BUSINESS.logo.src), BUSINESS.website).href;
+const logoImage = new URL(url(BUSINESS.logo.src), BUSINESS.website).href;
+const shareImage = new URL(url(BUSINESS.shareImage.src), BUSINESS.website).href;
 const businessId = `${homepage}#localbusiness`;
 const websiteId = `${homepage}#website`;
 const webpageId = `${canonical.href}#webpage`;
@@ -35,8 +36,8 @@ const schema = {
       alternateName: BUSINESS.shortName,
       legalName: BUSINESS.legalName,
       url: homepage,
-      image: ogImage,
-      logo: ogImage,
+      image: logoImage,
+      logo: logoImage,
       telephone: BUSINESS.phoneE164,
       email: BUSINESS.email,
       address: {
@@ -88,7 +89,7 @@ const schema = {
       about: { '@id': businessId },
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: ogImage,
+        url: logoImage,
         width: BUSINESS.logo.width,
         height: BUSINESS.logo.height,
       },
@@ -116,20 +117,21 @@ const schema = {
     <meta property="og:url" content={canonical.href} />
     <meta property="og:site_name" content={BUSINESS.name} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content={BUSINESS.logo.width} />
-    <meta property="og:image:height" content={BUSINESS.logo.height} />
-    <meta property="og:image:alt" content={`${BUSINESS.name} logo`} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content={BUSINESS.shareImage.width} />
+    <meta property="og:image:height" content={BUSINESS.shareImage.height} />
+    <meta property="og:image:alt" content={`${BUSINESS.name}: commercial cleaning in the Twin Cities`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="theme-color" content="#ffffff" />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
       crossorigin
-      href={url('/fonts/manrope-latin.woff2').replace(/\/$/, '')}
+      href={url('/fonts/archivo-latin.woff2').replace(/\/$/, '')}
     />
     <link rel="icon" type="image/svg+xml" href={url(BUSINESS.logo.icon)} />
     <ClientRouter />
@@ -150,69 +152,32 @@ const schema = {
     </script>
   </head>
   <body>
-    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
     <StickyCall />
-    <button class="to-top" aria-label="Back to top">↑</button>
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15V2M1.5 7.5 7 2l5.5 5.5" /></svg>
+    </button>
     <script>
-      // Re-runs after every ClientRouter page swap as well as the initial load.
-      function initPage() {
-        const revealables = document.querySelectorAll(
-          '.card, .section-head, .faq-item, .faq-acc, blockquote, .trust-bar, .step-card'
-        );
-        const groups = new Map<Element | null, number>();
-        revealables.forEach((el) => {
-          const parent = el.parentElement;
-          const i = groups.get(parent) ?? 0;
-          groups.set(parent, i + 1);
-          (el as HTMLElement).style.setProperty('--reveal-delay', `${Math.min(i, 5) * 80}ms`);
-          el.classList.add('reveal');
-        });
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-        );
-        revealables.forEach((el) => io.observe(el));
-        onScroll();
-      }
-
       const onScroll = () => {
-        const bar = document.querySelector<HTMLElement>('.scroll-progress');
-        const max = document.documentElement.scrollHeight - innerHeight;
-        if (bar) bar.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
-        document.body.classList.toggle('scrolled', scrollY > 8);
-        document.querySelector('.to-top')?.classList.toggle('show', scrollY > 600);
+        document.querySelector('.to-top')?.classList.toggle('show', scrollY > innerHeight);
       };
       addEventListener('scroll', onScroll, { passive: true });
-
-      if (matchMedia('(pointer: fine)').matches) {
-        addEventListener('pointermove', (e) => {
-          const card = (e.target as HTMLElement).closest<HTMLElement>('.card');
-          if (!card) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-        }, { passive: true });
-      }
-
       addEventListener('click', (e) => {
-        if ((e.target as HTMLElement).closest('.to-top')) {
-          scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if ((e.target as HTMLElement).closest('.to-top')) scrollTo({ top: 0 });
       });
-
-      document.addEventListener('astro:page-load', initPage);
+      // Runs on the first load and after every client-side page change.
+      document.addEventListener('astro:page-load', onScroll);
     </script>
   </body>
 </html>
+
+<style is:global>
+  .skip-link { position: absolute; left: 1rem; top: -6rem; z-index: 200; padding: .8rem 1.2rem; background: var(--navy); color: #fff; }
+  .skip-link:focus { top: 1rem; color: #fff; }
+  #main:focus { outline: none; }
+</style>

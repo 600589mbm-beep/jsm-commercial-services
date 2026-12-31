@@ -1,0 +1,91 @@
+---
+// A sample scope of work: tasks down the side, days across the top. Visitors pick
+// how many days a week and the marks follow. It is plain HTML and CSS (radio
+// buttons plus :has), so it works without JavaScript and always starts at five.
+import { url } from '../config';
+
+const DAYS = [['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday']];
+// For each weekday: the weekly frequencies that include a visit on that day.
+const VISIT = [[3, 4, 5, 6, 7], [2, 4, 5, 6, 7], [1, 3, 5, 6, 7], [2, 4, 5, 6, 7], [3, 4, 5, 6, 7], [6, 7], [7]];
+const WEEKLY_LATE = [[], [], [1], [2], [3, 4, 5, 6, 7], [], []];
+const WEEKLY_MID = [[], [2, 4], [1, 3, 5, 6, 7], [], [], [], []];
+const ROWS: [string, number[][] | string][] = [
+  ['Mop entrance floors, spot-clean glass', VISIT],
+  ['Clean, disinfect and restock restrooms', VISIT],
+  ['Empty trash, wipe high-touch surfaces', VISIT],
+  ['Clean breakroom counters, tables, sink', VISIT],
+  ['Dust desks, sills and ledges', WEEKLY_MID],
+  ['Full vacuum, edges and under desks', WEEKLY_LATE],
+  ['High dusting', 'Monthly'],
+  ['Carpet extraction, floor refinishing', 'Quarterly'],
+];
+---
+
+<div class="scope">
+  <fieldset>
+    <legend>Days per week</legend>
+    <div class="picker">
+      {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+        <label><input class={`f${n}`} type="radio" name="scope-days" value={n} checked={n === 5} /><span>{n}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <table>
+    <caption>Sample scope of work for an office</caption>
+    <thead>
+      <tr><th scope="col"><span class="sr-only">Task</span></th>{DAYS.map(([d, name]) => <th scope="col"><abbr title={name}>{d}</abbr></th>)}</tr>
+    </thead>
+    <tbody>
+      {ROWS.map(([task, when]) => (
+        <tr>
+          <th scope="row">{task}</th>
+          {typeof when === 'string'
+            ? <td class="period" colspan="7">{when}</td>
+            : when.map((on) => <td>{on.length > 0 && <i class={on.map((n) => `on${n}`).join(' ')}><span class="sr-only">Yes</span></i>}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="fine">Example only. Your proposal sets the actual tasks, days and price. This is not a booking calendar or a guaranteed service slot.</p>
+  <a class="btn btn-primary" href={url('/quote')}>Choose Your Cleaning Schedule</a>
+</div>
+
+<style>
+  .scope { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--brand); padding: clamp(1.1rem, 2.6vw, 2rem); }
+  fieldset { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.25rem; margin: 0 0 1.4rem; padding: 0; border: 0; }
+  legend { float: left; padding: 0; color: var(--navy); font-weight: 620; font-size: 1.125rem; }
+  .picker { display: grid; grid-template-columns: repeat(7, minmax(2.5rem, 2.9rem)); }
+  .picker label { position: relative; margin-left: -1px; cursor: pointer; }
+  .picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .picker span { display: grid; place-items: center; height: 2.75rem; border: 1px solid var(--border-field); color: var(--navy); font-weight: 620; font-feature-settings: 'lnum'; }
+  .picker label:hover span { background: var(--bg-alt); }
+  .picker input:checked + span { position: relative; background: var(--navy); border-color: var(--navy); color: #fff; }
+  .picker input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; z-index: 1; position: relative; }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1rem; line-height: 1.35; }
+  caption { padding-bottom: .6rem; text-align: left; color: var(--text-soft); font-size: .9375rem; }
+  th { text-align: left; font-weight: 400; }
+  thead th { padding: .5rem 0; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); text-align: center; color: var(--navy); font-weight: 620; }
+  thead th:not(:first-child) { width: 2.15rem; }
+  abbr { text-decoration: none; }
+  tbody tr > * { padding: .68rem 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tbody th { padding-right: .75rem; color: var(--text); }
+  td { text-align: center; }
+  td.period { padding-right: .35rem; text-align: right; color: var(--navy); font-weight: 600; }
+  i { display: block; width: .82rem; height: .95rem; margin: 0 auto; background: var(--brand); clip-path: var(--hex); transition: opacity .15s, transform .15s; }
+  .fine { margin: 1.1rem 0 1.25rem; color: var(--text-soft); font-size: .9375rem; line-height: 1.5; }
+  .btn { width: 100%; }
+
+  .scope:has(.f1:checked) i:not(.on1), .scope:has(.f2:checked) i:not(.on2), .scope:has(.f3:checked) i:not(.on3),
+  .scope:has(.f4:checked) i:not(.on4), .scope:has(.f5:checked) i:not(.on5), .scope:has(.f6:checked) i:not(.on6),
+  .scope:has(.f7:checked) i:not(.on7) { opacity: 0; transform: scale(.4); visibility: hidden; }
+  /* Browsers without :has() see the five-day example and no picker. */
+  @supports not selector(:has(a)) { fieldset { display: none; } i:not(.on5) { visibility: hidden; } }
+
+  @media (max-width: 480px) {
+    .picker { width: 100%; grid-template-columns: repeat(7, 1fr); }
+    table { font-size: .9375rem; }
+    thead th:not(:first-child) { width: 1.55rem; }
+    i { width: .7rem; height: .81rem; }
+  }
+</style>

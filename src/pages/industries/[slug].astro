@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
-import ServiceIllustration from '../../components/ServiceIllustration.astro';
+import PageHero from '../../components/PageHero.astro';
 import { INDUSTRY_ILLUSTRATION_KEYS } from '../../data/serviceIllustrations';
 import { BUSINESS, url } from '../../config';
 import { INDUSTRIES } from '../../data/industries';
@@ -65,37 +65,31 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
   title={`${industry.name} | Twin Cities, MN | ${BUSINESS.shortName}`}
   description={`${industry.name} across the Twin Cities with a facility-specific written scope, background-checked crews, supervisor inspections, and a free walkthrough from JSM.`}
 >
-  <section class="industry-hero">
-    <div class="container hero-layout">
-      <div>
-        <nav class="crumbs dark">
-          <a href={url('/')}>Home</a> / <a href={url('/industries')}>Industries</a> / {industry.name}
-        </nav>
-        <p class="eyebrow">Facility-specific commercial cleaning</p>
-        <h1>{industry.name}</h1>
-        <p class="lead">
-          <strong>{BUSINESS.name}</strong> provides {industry.name.toLowerCase()} throughout the
-          {BUSINESS.serviceArea} using a written scope, schedule, and quality-control plan built around
-          how the {industry.noun} operates.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href={url('/quote')}>Request a Free Facility Walkthrough</a>
-          <a class="btn btn-outline" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
-        </div>
-      </div>
-      <aside class="industry-card">
-        {INDUSTRY_ILLUSTRATION_KEYS[industry.slug] && <div class="illustration-panel"><ServiceIllustration illustrationKey={INDUSTRY_ILLUSTRATION_KEYS[industry.slug]} /></div>}
-        <p class="card-label">Facility focus</p>
-        <p>{industry.short}</p>
-        {industryAliases.length > 0 && <small>Related service names: {industryAliases.join(' · ')}</small>}
-      </aside>
-    </div>
-  </section>
+  <PageHero
+    title={industry.name}
+    crumbs={[['Home', '/'], ['Industries', '/industries'], [industry.name, null]]}
+    photo={INDUSTRY_ILLUSTRATION_KEYS[industry.slug]}
+    sheetTitle="What matters most here"
+  >
+    <p>
+      <strong>{BUSINESS.name}</strong> provides {industry.name.toLowerCase()} throughout the
+      {BUSINESS.serviceArea} using a written scope, schedule, and quality-control plan built around
+      how the {industry.noun} operates.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={url('/quote')}>Request a Free Facility Walkthrough</a>
+      <a class="btn btn-outline" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
+    </Fragment>
+    <Fragment slot="sheet">
+      <p class="focus">{industry.short}</p>
+      {industryAliases.length > 0 && <p class="aka">Also called {industryAliases.join(', ').toLowerCase()}.</p>}
+    </Fragment>
+  </PageHero>
 
   <section class="section">
-    <div class="container split">
-      <div>
-        <p>{industry.description}</p>
+    <div class="container with-form">
+      <div class="prose follow">
+        <p class="lead">{industry.description}</p>
         <h2>Why {industry.name} Requires a Specific Scope</h2>
         <ul class="checklist">
           {industry.painPoints.map((point) => <li>{point}</li>)}
@@ -104,28 +98,38 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
         <ul class="checklist">
           {industry.included.map((item) => <li>{item}</li>)}
         </ul>
-        <h2>Frequently Asked Questions</h2>
-        {industry.faq.map((faq) => (
-          <details class="faq-acc">
-            <summary>{faq.q}<span class="plus">+</span></summary>
-            <p>{faq.a}</p>
-          </details>
-        ))}
-        <h2>Related Services{guide && ' & Pricing'}</h2>
-        <ul class="checklist">
-          {related.map((service) => (
-            <li><a href={url(`/services/${service.slug}`)}>{service.name}</a> — {service.short}</li>
-          ))}
-          {guide && (
-            <li><a href={url(`/resources/${guide.slug}`)}>{guide.title}</a> — review common cost drivers and planning considerations.</li>
-          )}
-        </ul>
       </div>
-      <aside class="card quote-card">
+      <aside class="panel follow">
         <h2>Request a Facility-Specific Quote</h2>
         <p>Tell JSM about your {industry.noun}. {BUSINESS.responsePromise}</p>
         <QuoteForm variant="cleaning" />
       </aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container columns">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {industry.faq.map((faq) => (
+          <details class="faq-acc">
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container columns">
+      <h2>Related Services{guide && ' & Pricing'}</h2>
+      <div class="rows">
+        {related.map((service) => (
+          <a href={url(`/services/${service.slug}`)}><strong>{service.name}</strong><span>{service.short}</span></a>
+        ))}
+        {guide && <a href={url(`/resources/${guide.slug}`)}><strong>{guide.title}</strong><span>Common cost drivers and planning considerations.</span></a>}
+      </div>
     </div>
   </section>
 
@@ -136,23 +140,6 @@ const breadcrumbSchema = breadcrumbList(BUSINESS.website, [
 </Base>
 
 <style>
-  .illustration-panel { margin-bottom:1.2rem; }
-  .industry-hero { padding: 4.9rem 0; color: #fff; background: linear-gradient(145deg, var(--navy-dark), var(--navy) 65%, var(--navy-raised)); }
-  .hero-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 4rem; align-items: center; }
-  .crumbs.dark, .crumbs.dark a { color: var(--text-on-dark); }
-  .eyebrow { color: var(--brand-light); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-  h1 { color: #fff; font-size: clamp(2.5rem, 5vw, 4.15rem); }
-  .lead { color: var(--brand-border); font-size: 1.08rem; }
-  .lead strong { color: #fff; }
-  .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.7rem; }
-  .industry-card { padding: 1.9rem; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.09); }
-  .card-label { color: var(--brand-light); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .industry-card p:not(.card-label) { color: var(--brand-border); }
-  .industry-card small { color: var(--text-on-dark); line-height: 1.5; }
-  .split { display: grid; grid-template-columns: 1.25fr .75fr; gap: 3rem; align-items: start; }
-  .quote-card { position: sticky; top: 8.5rem; }
-  @media (max-width: 900px) {
-    .hero-layout, .split { grid-template-columns: 1fr; gap: 2.5rem; }
-    .quote-card { position: static; }
-  }
+  .focus { padding-top: 1rem; border-top: 1px solid var(--navy); font-size: 1.125rem; line-height: 1.55; }
+  .aka { font-size: .9375rem; }
 </style>

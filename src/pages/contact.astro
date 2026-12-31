@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import EmailLink from '../components/EmailLink.astro';
 import QuickInquiryForm from '../components/QuickInquiryForm.astro';
 import { BUSINESS, url } from '../config';
 ---
@@ -8,59 +9,53 @@ import { BUSINESS, url } from '../config';
   title={`Contact Us | ${BUSINESS.name}`}
   description={`Contact ${BUSINESS.name} for commercial cleaning in the ${BUSINESS.serviceArea}. Call ${BUSINESS.phone} or send us a message.`}
 >
-  <section class="section">
-    <div class="container split">
+  <section class="section contact">
+    <div class="container contact-grid">
       <div>
-        <nav class="crumbs"><a href={url('/')}>Home</a> / Contact</nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/')}>Home</a> / Contact</nav>
         <h1>Contact Us</h1>
-        <p>Questions, quotes, or service requests — reach us any way that's convenient.</p>
-        <h2>Phone</h2>
-        <p><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a></p>
-        <h2>Email</h2>
-        <p>
-          Sales: <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><br />
-          General: <a href={`mailto:${BUSINESS.infoEmail}`}>{BUSINESS.infoEmail}</a>
-        </p>
-        <h2>Hours</h2>
-        <p>{BUSINESS.hours}</p>
-        <h2>Address</h2>
-        <p>
-          {BUSINESS.address.street}<br />
-          {BUSINESS.address.city}, {BUSINESS.address.state} {BUSINESS.address.zip}
-        </p>
-        <iframe
-          class="map"
-          src={`https://www.google.com/maps?q=${encodeURIComponent(
-            `${BUSINESS.name}, ${BUSINESS.address.street}, ${BUSINESS.address.city}, ${BUSINESS.address.state} ${BUSINESS.address.zip}`
-          )}&output=embed`}
-          width="100%"
-          height="260"
-          style="border:0; border-radius: 12px;"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title={`Map of ${BUSINESS.name} in ${BUSINESS.address.city}, ${BUSINESS.address.state}`}
-        ></iframe>
-        <h2>Service Area</h2>
-        <p>{BUSINESS.serviceArea} — <a href={url('/locations')}>see all cities</a></p>
+        <p class="lead soft">Questions, quotes, or service requests. Reach us any way that’s convenient.</p>
+        <a class="phone" href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
+        <dl>
+          <div><dt>Sales</dt><dd><EmailLink address={BUSINESS.email} /></dd></div>
+          <div><dt>General</dt><dd><EmailLink address={BUSINESS.infoEmail} /></dd></div>
+          <div><dt>Hours</dt><dd>{BUSINESS.hours}</dd></div>
+          <div><dt>Address</dt><dd>{BUSINESS.address.street}<br />{BUSINESS.address.city}, {BUSINESS.address.state} {BUSINESS.address.zip}</dd></div>
+          <div><dt>Service area</dt><dd>{BUSINESS.serviceArea}<br /><a href={url('/locations')}>See all cities</a></dd></div>
+        </dl>
       </div>
-      <aside class="card">
+      <aside class="panel">
         <QuickInquiryForm />
-        <p class="detailed-option">Ready to share building details? <a href={url('/quote/#walkthrough-form')}>Plan a detailed walkthrough →</a></p>
+        <p class="detailed-option">Ready to share building details? <a class="link" href={url('/quote/#walkthrough-form')}>Plan a detailed walkthrough</a></p>
       </aside>
     </div>
   </section>
+  <iframe
+    class="map"
+    src={`https://www.google.com/maps?q=${encodeURIComponent(
+      `${BUSINESS.name}, ${BUSINESS.address.street}, ${BUSINESS.address.city}, ${BUSINESS.address.state} ${BUSINESS.address.zip}`
+    )}&output=embed`}
+    width="100%"
+    height="420"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title={`Map of ${BUSINESS.name} in ${BUSINESS.address.city}, ${BUSINESS.address.state}`}
+  ></iframe>
 </Base>
 
 <style>
-  .detailed-option { border-top:1px solid var(--border); margin-top:1.5rem; padding-top:1rem; font-size:.85rem; }
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-  .split h2 { font-size: 1.05rem; margin-top: 1.5rem; }
-  @media (max-width: 860px) {
-    .split { grid-template-columns: 1fr; }
-  }
+  .contact { padding-top: clamp(2.25rem, 4.5vw, 4rem); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem clamp(3rem, 7vw, 6rem); align-items: start; }
+  .lead { margin-top: 1.25rem; }
+  .phone { display: inline-block; margin: 1.75rem 0 1.5rem; color: var(--navy); font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 620; font-stretch: var(--wide); letter-spacing: -.018em; line-height: 1.1; text-decoration: none; }
+  .phone:hover { color: var(--brand); }
+  dl { margin: 0; border-top: 1px solid var(--navy); }
+  dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .95rem 0; border-bottom: 1px solid var(--border); }
+  dt { color: var(--text-soft); }
+  dd { margin: 0; color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+  .detailed-option { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .map { display: block; border: 0; background: var(--bg-alt); }
+  @media (max-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 961px) and (max-width: 1100px) { dl > div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; } }
+  @media (max-width: 480px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
 </style>

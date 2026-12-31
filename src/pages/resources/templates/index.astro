@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CTA from '../../../components/CTA.astro';
+import PageHero from '../../../components/PageHero.astro';
 import { BUSINESS, url } from '../../../config';
 
 const TEMPLATES = [
@@ -12,7 +13,7 @@ const TEMPLATES = [
   {
     slug: 'office-cleaning-checklist',
     name: 'Office Cleaning Checklist (Printable)',
-    desc: 'The daily / weekly / monthly / quarterly checklist professional crews work from — print it and audit your current vendor against it.',
+    desc: 'The daily / weekly / monthly / quarterly checklist professional crews work from. Print it and audit your current vendor against it.',
   },
   {
     slug: 'vendor-comparison-sheet',
@@ -26,27 +27,28 @@ const TEMPLATES = [
   title={`Free Janitorial Templates: RFP, Checklist, Vendor Comparison | ${BUSINESS.name}`}
   description={`Free downloadable templates for facility managers: janitorial RFP, office cleaning checklist, and vendor comparison sheet. No email gate.`}
 >
+  <PageHero title="Free Templates for Facility Managers" crumbs={[['Home', '/'], ['Resources', '/resources'], ['Templates', null]]}>
+    <p>Use them with us or with anyone else. No email gate, no watermark. Each template is a web page you can print plus a downloadable PDF.</p>
+  </PageHero>
   <section class="section">
     <div class="container">
-      <nav class="crumbs">
-        <a href={url('/')}>Home</a> / <a href={url('/resources')}>Resources</a> / Templates
-      </nav>
-      <div class="section-head">
-        <h1>Free Templates for Facility Managers</h1>
-        <p>
-          Use them with us or with anyone else — no email gate, no watermark. Each template is a
-          web page you can print plus a downloadable PDF.
-        </p>
-      </div>
       <div class="grid grid-3">
         {TEMPLATES.map((t) => (
-          <div class="card">
-            <h3><a href={url(`/resources/templates/${t.slug}`)}>{t.name}</a></h3>
+          <article class="card">
+            <h2><a href={url(`/resources/templates/${t.slug}`)}>{t.name}</a></h2>
             <p>{t.desc}</p>
-          </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
   <CTA />
 </Base>
+
+<style>
+  .card h2 { font-size: 1.5rem; }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a::after { content: ''; position: absolute; inset: 0; }
+  .card:hover h2 a { color: var(--brand); text-decoration: underline; text-decoration-thickness: 1px; }
+  .card p { margin-top: .75rem; }
+</style>

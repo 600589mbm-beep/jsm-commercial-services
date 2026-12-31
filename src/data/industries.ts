@@ -3,17 +3,6 @@
 // Medical offices and warehouses already have full service pages —
 // the industries hub cross-links to those instead of duplicating them.
 
-export const INDUSTRY_ICONS: Record<string, string> = {
-  'gym-fitness-cleaning': '🏋️',
-  'church-cleaning': '⛪',
-  'school-daycare-cleaning': '🎒',
-  'restaurant-cleaning': '🍽️',
-  'car-dealership-cleaning': '🚗',
-  'bank-credit-union-cleaning': '🏦',
-  'property-management-cleaning': '🏘️',
-  'retail-store-cleaning': '🛍️',
-};
-
 export interface Industry {
   slug: string;
   name: string;

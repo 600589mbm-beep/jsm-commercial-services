@@ -91,7 +91,9 @@ try{
   await field('name').fill('QA Example');await field('company').fill('QA Only');await field('email').fill('qa@example.invalid');await field('phone').fill('2025550100');await field('contact_permission').check();
   let submitted=null;
   await page.route('**/jsm',async route=>{if(route.request().method()==='POST'){submitted=new URLSearchParams(route.request().postData());await route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Mock submission only</title><h1>TEST: not sent to JSM</h1>'});}else await route.abort();});
-  await page.locator('[data-submit]').click();await page.waitForLoadState('networkidle');
+  // Wait to land on the mocked reply: the page can already be idle before the form posts.
+  const landed=()=>page.waitForURL('**/jsm');
+  await Promise.all([landed(),page.locator('[data-submit]').click()]);
   check('Native POST includes exact weekly count',submitted?.get('frequency')==='3 days per week');
   check('Native POST retains all weekdays',submitted?.getAll('cleaning_days').length===3);
   check('Native POST includes building address',submitted?.get('building_address')==='100 Test Street');
@@ -108,8 +110,7 @@ try{
     await quick.locator('[name="name"]').fill('QA Callback Example');
     await quick.locator('[name="phone"]').fill('2025550100');
     await quick.locator('[name="city_zip"]').fill('Apple Valley, MN');
-    await quick.locator('button[type="submit"]').click();
-    await page.waitForLoadState('networkidle');
+    await Promise.all([landed(),quick.locator('button[type="submit"]').click()]);
     check(`${route} quick inquiry posts contact details`,submitted?.get('name')==='QA Callback Example' && submitted?.get('phone')==='2025550100');
     check(`${route} quick inquiry retains receiver routing`,submitted?.get('form_type')==='cleaning' && submitted?.get('request_type')==='callback-quote' && submitted?.get('_next')==='https://jsmcommercialservice.com/thank-you/');
     check(`${route} receiver-required fields are populated`,['name','phone','city_zip','facility_type','frequency'].every(name=>submitted?.get(name)));

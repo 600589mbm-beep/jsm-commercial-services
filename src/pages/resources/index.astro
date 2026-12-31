@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
+import PageHero from '../../components/PageHero.astro';
 import { BUSINESS, url } from '../../config';
 import { ARTICLES } from '../../data/articles';
 import { COST_GUIDES, PILLAR_SLUG } from '../../data/costGuides';
@@ -20,41 +21,50 @@ const snowGuides = [
   title={`Commercial Facility Resources, Snow RFPs & Cost Guides | ${BUSINESS.shortName}`}
   description={`Free commercial facility resources from JSM: commercial snow contracts and RFP guides, janitorial guidance, cost guides, calculators, templates, checklists and vendor tools.`}
 >
+  <PageHero title="Commercial Facility Resources & Guides" crumbs={[['Home', '/'], ['Resources', null]]} sheetTitle="Most useful when you are collecting bids">
+    <p>Straight answers for property, facility and office managers: commercial snow procurement, janitorial contracts, costs, RFPs and vendor comparison. Nothing gated.</p>
+    <div class="rows start" slot="sheet">
+      <a href={url('/resources/templates')}><strong>Free RFP &amp; Vendor Templates</strong><span>Janitorial RFP, printable cleaning checklist, and a vendor comparison scorecard. Web and PDF.</span></a>
+      <a href={url('/resources/cleaning-cost-calculator')}><strong>Cleaning Cost Calculator</strong><span>Estimate your monthly cleaning cost in 30 seconds from published market ranges. No email required.</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container columns">
+      <h2>Contracts and changing providers</h2>
+      <div class="rows">
+        <a href={url('/janitorial-contracts')}><strong>Commercial Janitorial Contracts</strong><span>Understand scope, frequencies, pricing factors, inspections, agreement terms, and how to compare recurring cleaning proposals.</span></a>
+        <a href={url('/switching-cleaning-companies')}><strong>Switch Cleaning Providers</strong><span>Use a controlled transition plan to replace an underperforming commercial cleaning vendor without creating a service gap.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-ink">
+    <div class="container columns">
+      <div>
+        <h2>Commercial Snow Removal &amp; Ice Management Resources</h2>
+        <div class="actions"><a class="btn btn-primary" href={url('/services/snow-removal')}>Explore Commercial Snow Service</a></div>
+      </div>
+      <div class="rows">
+        {snowGuides.map((guide) => <a href={url(`/resources/${guide.slug}`)}><strong>{guide.title}</strong><span>{guide.description}</span></a>)}
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <nav class="crumbs"><a href={url('/')}>Home</a> / Resources</nav>
-      <div class="section-head">
-        <h1>Commercial Facility Resources &amp; Guides</h1>
-        <p>Straight answers for property, facility and office managers—commercial snow procurement, janitorial contracts, costs, RFPs and vendor comparison. Nothing gated.</p>
+      <div class="section-head"><h2>Commercial Cleaning Cost Guides</h2></div>
+      <div class="grid grid-3">
+        {[pillar, ...clusters].map((guide) => <article class="card"><h3><a href={url(`/resources/${guide.slug}`)}>{guide.title}</a></h3><p>{guide.description}</p></article>)}
       </div>
+    </div>
+  </section>
 
-      <section class="snow-resource-band">
-        <div class="snow-head">
-          <div><p class="label">Commercial winter operations</p><h2>Commercial Snow Removal &amp; Ice Management Resources</h2></div>
-          <a class="btn btn-primary" href={url('/services/snow-removal')}>Explore Commercial Snow Service →</a>
-        </div>
-        <div class="snow-grid">
-          {snowGuides.map((guide,index)=><a class="snow-card" href={url(`/resources/${guide.slug}`)}><span>0{index+1}</span><h3>{guide.title}</h3><p>{guide.description}</p><i aria-hidden="true">→</i></a>)}
-        </div>
-      </section>
-
-      <h2>Contracts, Tools &amp; Templates</h2>
-      <div class="grid grid-3 block">
-        <div class="card featured-card"><p class="label">High-intent guide</p><h3><a href={url('/janitorial-contracts')}>Commercial Janitorial Contracts</a></h3><p>Understand scope, frequencies, pricing factors, inspections, agreement terms, and how to compare recurring cleaning proposals.</p></div>
-        <div class="card"><h3><a href={url('/resources/cleaning-cost-calculator')}>Cleaning Cost Calculator</a></h3><p>Estimate your monthly cleaning cost in 30 seconds from published market ranges. No email required.</p></div>
-        <div class="card"><h3><a href={url('/resources/templates')}>Free RFP &amp; Vendor Templates</a></h3><p>Janitorial RFP, printable cleaning checklist, and a vendor comparison scorecard—web and PDF.</p></div>
-        <div class="card"><h3><a href={url('/switching-cleaning-companies')}>Switch Cleaning Providers</a></h3><p>Use a controlled transition plan to replace an underperforming commercial cleaning vendor without creating a service gap.</p></div>
-      </div>
-
-      <h2>Commercial Cleaning Cost Guides</h2>
-      <div class="grid grid-3 block">
-        <div class="card"><h3><a href={url(`/resources/${pillar.slug}`)}>{pillar.title}</a></h3><p>{pillar.description}</p></div>
-        {clusters.map((guide)=><div class="card"><h3><a href={url(`/resources/${guide.slug}`)}>{guide.title}</a></h3><p>{guide.description}</p></div>)}
-      </div>
-
-      <h2>Buying &amp; Vetting Guides</h2>
-      <div class="grid grid-3 block">
-        {ARTICLES.map((article)=><div class="card"><h3><a href={url(`/resources/${article.slug}`)}>{article.title}</a></h3><p>{article.description}</p></div>)}
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><h2>Buying &amp; Vetting Guides</h2></div>
+      <div class="grid grid-2">
+        {ARTICLES.map((article) => <article class="card"><h3><a href={url(`/resources/${article.slug}`)}>{article.title}</a></h3><p>{article.description}</p></article>)}
       </div>
     </div>
   </section>
@@ -62,5 +72,5 @@ const snowGuides = [
 </Base>
 
 <style>
-.block{margin-bottom:2.5rem}h2{margin-top:.5rem}.featured-card{border-color:rgba(var(--brand-rgb), .45);background:linear-gradient(145deg,rgba(var(--brand-rgb), .07),#fff)}.label{color:var(--brand-dark)!important;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem!important}.snow-resource-band{margin:1rem 0 3rem;padding:1.5rem;border-radius:1rem;background:linear-gradient(125deg,var(--navy-dark),var(--navy));color:#fff}.snow-head{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:1.2rem}.snow-head h2{color:#fff;margin:.2rem 0}.snow-head .label{color:var(--brand-light)!important}.snow-head .btn{background:var(--brand);box-shadow:none}.snow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}.snow-card{position:relative;display:block;padding:1rem 2rem 1rem 1rem;border:1px solid #ffffff18;border-radius:.75rem;background:#ffffff08;color:#fff;text-decoration:none}.snow-card>span{font-size:.55rem;color:var(--brand-light);font-weight:800}.snow-card h3{color:#fff;font-size:.88rem;margin:.45rem 0}.snow-card p{color:var(--text-on-dark);font-size:.72rem;line-height:1.55;margin:0}.snow-card i{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-style:normal;color:var(--brand-light)}.snow-card:hover{background:#ffffff10;border-color:#ffffff30}@media(max-width:850px){.snow-head{display:block}.snow-head .btn{margin-top:.8rem}.snow-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.snow-grid{grid-template-columns:1fr}.snow-resource-band{padding:1rem}}
+  .start a:last-child { border-bottom: 0; }
 </style>

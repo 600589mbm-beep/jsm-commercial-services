@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import EmailLink from '../components/EmailLink.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
 import { BUSINESS, url } from '../config';
 const buildings = [
   {name:'Office buildings',href:'/services/office-cleaning',copy:'Identify workstations, private offices, meeting rooms, reception, restrooms and breakrooms. Separate the area to be cleaned from the entire leased square footage, and tell us which spaces are occupied each day.'},
@@ -24,18 +27,102 @@ const schema = {'@context':'https://schema.org','@graph':[
 ]};
 ---
 <Base title="Twin Cities Commercial Cleaning & Building Proposals | JSM" description="Plan commercial cleaning for your Twin Cities building. Compare cleaning frequencies, share an RFP and request a free on-site JSM walkthrough.">
-  <section class="guide-hero"><div class="container"><nav aria-label="Breadcrumb"><a href={url('/')}>Home</a> / Twin Cities commercial cleaning</nav><p class="eyebrow">COMMERCIAL CLEANING & JANITORIAL SERVICES</p><h1>Twin Cities commercial cleaning.<br /><span>Planned around your building.</span></h1><p>From offices and retail spaces to managed properties, clinics and warehouses, a useful cleaning proposal starts with the details of your facility—not a generic checklist.</p><div class="guide-actions"><a class="btn btn-primary" href={url('/quote')}>Request a Free Walkthrough →</a><a href="#cleaning-frequency">Compare cleaning schedules ↓</a></div></div></section>
+  <PageHero title="Twin Cities commercial cleaning, planned around your building" crumbs={[['Home', '/'], ['Twin Cities commercial cleaning', null]]} photo="clinic">
+    <p>From offices and retail spaces to managed properties, clinics and warehouses, a useful cleaning proposal starts with the details of your facility, not a generic checklist.</p>
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={url('/quote')}>Request a Free Walkthrough</a>
+      <a class="btn btn-outline" href="#cleaning-frequency">Compare Cleaning Schedules</a>
+    </Fragment>
+  </PageHero>
   <div class="guide-nav"><nav class="container" aria-label="On this page"><a href="#building-types">Building types</a><a href="#cleaning-frequency">Cleaning frequency</a><a href="#scope">Your scope</a><a href="#rfp">RFP requirements</a><a href="#coverage">Service area</a><a href="#questions">Questions</a></nav></div>
-  <section class="guide-section" id="building-types"><div class="container"><p class="eyebrow">START WITH THE FACILITY</p><h2>What kind of building do you manage?</h2><p class="guide-lead">The walkthrough request asks for the actual property type, building name, address and cleanable square footage. Add floors, restrooms, daily occupancy and special requirements where available. These details help separate everyday janitorial work from periodic projects and site-specific needs.</p><div class="building-grid">{buildings.map(b=><article><h3>{b.name}</h3><p>{b.copy}</p><a href={url(b.href)}>Explore cleaning services →</a></article>)}</div></div></section>
-  <section class="guide-section tinted" id="cleaning-frequency"><div class="container"><p class="eyebrow">MAKE THE FREQUENCY EXPLICIT</p><h2>One, three, five or seven cleaning days per week?</h2><p class="guide-lead">Tell us exactly how many days per week you need service, then select preferred weekdays and a cleaning window. These are starting points for a conversation—not fixed recommendations, published prices or guaranteed availability.</p><div class="frequency-grid"><article><strong>1–2</strong><span>DAYS PER WEEK</span><h3>Lighter-use schedules</h3><p>A frequency to discuss for lower-traffic offices or selected areas. Daily-use restrooms or heavily used shared spaces may need a separate plan.</p></article><article><strong>3–4</strong><span>DAYS PER WEEK</span><h3>More frequent upkeep</h3><p>A starting point when traffic and occupancy vary during the week. Specify which days matter most and which tasks are needed each visit.</p></article><article><strong>5</strong><span>DAYS PER WEEK</span><h3>A business-week routine</h3><p>A schedule to discuss for regularly occupied weekday buildings. Identify after-hours access, opening-time expectations and periodic floor care.</p></article><article><strong>6–7</strong><span>DAYS PER WEEK</span><h3>Weekend-inclusive needs</h3><p>For buildings seeking service across more of the week. Include weekend hours, peak-use days and any need for daytime support.</p></article></div><p>Need multiple visits per day, a rotating calendar or a one-time project? Explain the requirement in the form. A cleaning visit’s frequency is not the same as every task’s frequency: restrooms, carpet extraction, glass and floor restoration should each be addressed in the written scope.</p><a class="inline-action" href={url('/quote')}>Tell JSM your preferred cleaning frequency →</a></div></section>
-  <section class="guide-section" id="scope"><div class="container two-col"><div><p class="eyebrow">A CLEARER COMMERCIAL CLEANING PROPOSAL</p><h2>Define what gets cleaned,<br />when and where.</h2><p>A square-footage number alone does not describe a building. The proposal discussion should identify included spaces, excluded work, cleaning windows, supplies, periodic services and the process for raising service concerns.</p><p>JSM’s <a href={url('/facility-care-program')}>Facility Care Program</a> explains the operating approach. For ongoing service, review the <a href={url('/janitorial-contracts')}>commercial janitorial contract information</a>. Organizations replacing a current vendor can also review the <a href={url('/switching-cleaning-companies')}>provider-transition guide</a>.</p></div><aside class="scope-card"><h3>Bring these details to the walkthrough</h3><ul><li>Cleanable area, floors, restrooms and common spaces</li><li>Building hours and preferred cleaning times</li><li>Carpet, hard-floor and other surface types</li><li>Daily, weekly and periodic task expectations</li><li>Current service concerns and priority areas</li><li>Proposal deadline and preferred service start</li></ul><p>Discuss security procedures with the appropriate contact. Do not put alarm codes or passwords into the public request form.</p></aside></div></section>
-  <section class="guide-section dark-section" id="rfp"><div class="container two-col"><div><p class="eyebrow">PROCUREMENT & PROPERTY MANAGEMENT</p><h2>Submit a janitorial RFP<br />with the building context.</h2><p>Your RFP may already include the task list, floor plan, service days, insurance requirements and bid instructions. Sharing it with your request helps keep the walkthrough discussion tied to the building’s actual requirements.</p><p>The form accepts document links and pasted requirements. File attachments are emailed separately. Grant document access to <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> rather than making confidential files public.</p><a class="btn btn-primary" href={url('/quote')}>Start a Walkthrough & RFP Request →</a></div><div class="rfp-checklist"><h3>Include with your RFP</h3><ul><li>Property name, address and on-site contact</li><li>Tasks, areas and required service frequency</li><li>Mandatory site-visit instructions, if any</li><li>Bid deadline and proposal delivery instructions</li><li>Contract start date and site-specific requirements</li><li>A separate schedule for each building in a portfolio</li></ul><a href={url('/resources/templates')}>Need a starting point? Explore the RFP templates →</a></div></div></section>
-  <section class="guide-section" id="coverage"><div class="container"><p class="eyebrow">TWIN CITIES SERVICE AREA</p><h2>Local commercial cleaning across the metro.</h2><p class="guide-lead">JSM serves the Minneapolis–St. Paul metro. Explore local service information for <a href={url('/locations/minneapolis')}>Minneapolis</a>, <a href={url('/locations/st-paul')}>St. Paul</a>, <a href={url('/locations/apple-valley')}>Apple Valley</a>, <a href={url('/locations/eagan')}>Eagan</a>, <a href={url('/locations/bloomington')}>Bloomington</a>, <a href={url('/locations/edina')}>Edina</a>, <a href={url('/locations/burnsville')}>Burnsville</a> and <a href={url('/locations/eden-prairie')}>Eden Prairie</a>. Include your exact building address in the request so JSM can review location and scheduling needs.</p><a class="inline-action" href={url('/locations')}>See the complete service area →</a></div></section>
-  <section class="guide-section tinted" id="questions"><div class="container"><p class="eyebrow">WALKTHROUGHS, CLEANING SCHEDULES & RFPs</p><h2>Frequently asked questions</h2><div class="guide-faqs">{faqs.map(f=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
-  <section class="guide-section"><div class="container final-call"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Let’s look at your building.</h2><p>Suggest a date. Set your cleaning frequency. Share your scope.<br />JSM will contact you to confirm the walkthrough.</p></div><a class="btn btn-primary" href={url('/quote')}>Request a Free Walkthrough →</a></div></section>
+
+  <section class="section" id="building-types">
+    <div class="container">
+      <div class="section-head"><h2>What kind of building do you manage?</h2><p>The walkthrough request asks for the actual property type, building name, address and cleanable square footage. Add floors, restrooms, daily occupancy and special requirements where available. These details help separate everyday janitorial work from periodic projects and site-specific needs.</p></div>
+      <div class="grid grid-3">{buildings.map((b) => <article class="card"><h3><a href={url(b.href)}>{b.name}</a></h3><p>{b.copy}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="section alt" id="cleaning-frequency">
+    <div class="container">
+      <div class="section-head"><h2>One, three, five or seven cleaning days per week?</h2><p>Tell us exactly how many days per week you need service, then select preferred weekdays and a cleaning window. These are starting points for a conversation, not fixed recommendations, published prices or guaranteed availability.</p></div>
+      <div class="grid grid-4 frequency">
+        <article class="card"><p class="days"><strong>1–2</strong> days per week</p><h3>Lighter-use schedules</h3><p>A frequency to discuss for lower-traffic offices or selected areas. Daily-use restrooms or heavily used shared spaces may need a separate plan.</p></article>
+        <article class="card"><p class="days"><strong>3–4</strong> days per week</p><h3>More frequent upkeep</h3><p>A starting point when traffic and occupancy vary during the week. Specify which days matter most and which tasks are needed each visit.</p></article>
+        <article class="card"><p class="days"><strong>5</strong> days per week</p><h3>A business-week routine</h3><p>A schedule to discuss for regularly occupied weekday buildings. Identify after-hours access, opening-time expectations and periodic floor care.</p></article>
+        <article class="card"><p class="days"><strong>6–7</strong> days per week</p><h3>Weekend-inclusive needs</h3><p>For buildings seeking service across more of the week. Include weekend hours, peak-use days and any need for daytime support.</p></article>
+      </div>
+      <div class="after">
+        <p>Need multiple visits per day, a rotating calendar or a one-time project? Explain the requirement in the form. A cleaning visit’s frequency is not the same as every task’s frequency: restrooms, carpet extraction, glass and floor restoration should each be addressed in the written scope.</p>
+        <a class="btn btn-primary" href={url('/quote')}>Tell JSM Your Cleaning Frequency</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scope">
+    <div class="container columns even">
+      <div>
+        <h2>Define what gets cleaned, when and where</h2>
+        <p>A square-footage number alone does not describe a building. The proposal discussion should identify included spaces, excluded work, cleaning windows, supplies, periodic services and the process for raising service concerns.</p>
+        <p>JSM’s <a href={url('/facility-care-program')}>Facility Care Program</a> explains the operating approach. For ongoing service, review the <a href={url('/janitorial-contracts')}>commercial janitorial contract information</a>. Organizations replacing a current vendor can also review the <a href={url('/switching-cleaning-companies')}>provider-transition guide</a>.</p>
+      </div>
+      <aside>
+        <h3>Bring these details to the walkthrough</h3>
+        <ul class="checklist"><li>Cleanable area, floors, restrooms and common spaces</li><li>Building hours and preferred cleaning times</li><li>Carpet, hard-floor and other surface types</li><li>Daily, weekly and periodic task expectations</li><li>Current service concerns and priority areas</li><li>Proposal deadline and preferred service start</li></ul>
+        <p class="fine">Discuss security procedures with the appropriate contact. Do not put alarm codes or passwords into the public request form.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section band-ink" id="rfp">
+    <div class="container columns even">
+      <div>
+        <h2>Submit a janitorial RFP with the building context</h2>
+        <p>Your RFP may already include the task list, floor plan, service days, insurance requirements and bid instructions. Sharing it with your request helps keep the walkthrough discussion tied to the building’s actual requirements.</p>
+        <p>The form accepts document links and pasted requirements. File attachments are emailed separately. Grant document access to <EmailLink address={BUSINESS.email} /> rather than making confidential files public.</p>
+        <div class="actions"><a class="btn btn-primary" href={url('/quote')}>Start a Walkthrough and RFP Request</a></div>
+      </div>
+      <div>
+        <h3>Include with your RFP</h3>
+        <ul class="checklist"><li>Property name, address and on-site contact</li><li>Tasks, areas and required service frequency</li><li>Mandatory site-visit instructions, if any</li><li>Bid deadline and proposal delivery instructions</li><li>Contract start date and site-specific requirements</li><li>A separate schedule for each building in a portfolio</li></ul>
+        <p class="fine"><a class="link" href={url('/resources/templates')}>Need a starting point? Explore the RFP templates</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="coverage">
+    <div class="container columns">
+      <h2>Local commercial cleaning across the metro</h2>
+      <div>
+        <p class="lead">JSM serves the Minneapolis–St. Paul metro. Explore local service information for <a href={url('/locations/minneapolis')}>Minneapolis</a>, <a href={url('/locations/st-paul')}>St. Paul</a>, <a href={url('/locations/apple-valley')}>Apple Valley</a>, <a href={url('/locations/eagan')}>Eagan</a>, <a href={url('/locations/bloomington')}>Bloomington</a>, <a href={url('/locations/edina')}>Edina</a>, <a href={url('/locations/burnsville')}>Burnsville</a> and <a href={url('/locations/eden-prairie')}>Eden Prairie</a>. Include your exact building address in the request so JSM can review location and scheduling needs.</p>
+        <a class="link" href={url('/locations')}>See the complete service area</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="questions">
+    <div class="container columns">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">{faqs.map((f) => <details class="faq-acc"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <CTA heading="Let’s look at your building" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </Base>
+
 <style>
-.eyebrow{font-size:.7rem;letter-spacing:.14em;font-weight:800;color:var(--brand)}.guide-hero{background:var(--navy);color:#fff;padding:2rem 0 4rem}.guide-hero nav{font-size:.78rem;color:var(--text-on-dark);margin-bottom:2.5rem}.guide-hero nav a{color:var(--brand-border)}.guide-hero .eyebrow{color:var(--brand-tint)}.guide-hero h1{color:#fff;font-size:clamp(2.1rem,4.8vw,3.8rem);line-height:1.1;letter-spacing:-.04em}.guide-hero h1 span{color:var(--brand-tint)}.guide-hero p:not(.eyebrow){max-width:730px;line-height:1.8;color:var(--text-on-dark);font-size:1.02rem}.guide-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:1.8rem}.guide-actions>a:not(.btn){color:var(--brand-tint);font-size:.85rem;font-weight:700}.btn-primary{background:var(--brand);box-shadow:none}.guide-nav{border-bottom:1px solid var(--brand-border);background:var(--bg-alt)}.guide-nav nav{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;padding-top:1rem;padding-bottom:1rem}.guide-nav a{font-size:.8rem;color:var(--navy-raised);font-weight:700}.guide-section{padding:4.5rem 0;scroll-margin-top:110px}.guide-section h2{font-size:clamp(1.8rem,3.3vw,2.65rem);letter-spacing:-.035em;line-height:1.15}.guide-section p{font-size:.94rem;color:var(--text-soft);line-height:1.85}.guide-lead{max-width:880px}.building-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}.building-grid article{border:1px solid var(--brand-border);padding:1.5rem;border-radius:.8rem}.building-grid h3{font-size:1.08rem;line-height:1.3}.building-grid p{font-size:.87rem}.building-grid a,.inline-action{font-size:.84rem;font-weight:800;color:var(--brand-dark)}.tinted{background:var(--bg-alt)}.frequency-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:2rem 0}.frequency-grid article{background:#fff;border:1px solid var(--brand-border);border-radius:.8rem;padding:1.4rem}.frequency-grid strong{display:block;color:var(--brand);font-size:2.6rem;line-height:1.1;font-weight:800}.frequency-grid article>span{display:block;font-size:.6rem;letter-spacing:.1em;color:var(--text-soft);margin:.6rem 0 1.3rem}.frequency-grid h3{font-size:1rem;line-height:1.3}.frequency-grid p{font-size:.83rem;margin-bottom:0}.two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}.scope-card{padding:1.8rem;background:var(--bg-alt);border:1px solid var(--brand-border);border-radius:.9rem}.scope-card h3{font-size:1.1rem}.scope-card ul,.rfp-checklist ul{padding-left:1.2rem;font-size:.88rem;line-height:1.8}.scope-card li,.rfp-checklist li{padding:.3rem 0}.scope-card p{font-size:.78rem;margin-bottom:0}.dark-section{background:var(--navy);color:#fff}.dark-section .eyebrow{color:var(--brand-light)}.dark-section h2,.dark-section h3{color:#fff}.dark-section p{color:var(--text-on-dark)}.dark-section a:not(.btn){color:var(--brand-tint);overflow-wrap:anywhere}.rfp-checklist{padding:1.8rem;background:#ffffff08;border:1px solid #ffffff20;border-radius:.9rem;color:var(--brand-border)}.rfp-checklist>a{font-size:.83rem;font-weight:700}.guide-faqs{max-width:900px;margin-top:1.5rem}.guide-faqs details{border-bottom:1px solid var(--brand-tint);padding:1.2rem 0}.guide-faqs summary{font-weight:700;font-size:.94rem;cursor:pointer;color:var(--navy)}.guide-faqs p{font-size:.88rem;margin:1rem 0 0}.final-call{display:flex;justify-content:space-between;align-items:center;gap:2rem}.final-call p{margin-bottom:0}.guide-nav a:focus-visible,.guide-faqs summary:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
-@media(max-width:950px){.building-grid{grid-template-columns:repeat(2,1fr)}.frequency-grid{grid-template-columns:repeat(2,1fr)}.two-col{gap:2rem}}@media(max-width:650px){.guide-hero{padding-bottom:3rem}.guide-section{padding:3rem 0}.building-grid,.two-col{grid-template-columns:1fr}.frequency-grid{gap:.7rem}.frequency-grid article{padding:1rem}.frequency-grid h3{font-size:.95rem}.guide-nav nav{gap:.5rem 1rem}.guide-actions{align-items:start;flex-direction:column}.guide-actions .btn{font-size:.87rem}.final-call{display:block}.final-call>.btn{margin-top:1.5rem}.scope-card,.rfp-checklist{padding:1.3rem}}
+  .guide-nav { border-bottom: 1px solid var(--border); }
+  .guide-nav nav { display: flex; flex-wrap: wrap; gap: .4rem 2.25rem; padding-block: 1.2rem; }
+  .guide-nav a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .guide-nav a:hover { color: var(--brand); text-decoration: underline; }
+  .days { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; margin-bottom: 1.25rem; }
+  .days strong { color: var(--brand); font-size: 3rem; font-weight: 620; font-stretch: var(--wide); letter-spacing: -.03em; line-height: 1; }
+  .after { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 4rem; align-items: center; margin-top: .5rem; padding-top: 1.75rem; border-top: 1px solid var(--navy); }
+  .after p { max-width: 46rem; }
+  .even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .even h3 { margin-bottom: 1rem; }
+  .even > :first-child p + p { margin-top: 1rem; }
+  .fine { margin-top: 1.25rem; }
+  @media (max-width: 960px) { .even, .after { grid-template-columns: minmax(0, 1fr); } }
 </style>

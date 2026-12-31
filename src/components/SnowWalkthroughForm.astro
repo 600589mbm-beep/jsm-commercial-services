@@ -1,4 +1,5 @@
 ---
+import EmailLink from './EmailLink.astro';
 import { BUSINESS } from '../config';
 const propertyTypes = ['Office / Corporate','Retail / Shopping center','Medical / Clinic','Industrial / Warehouse','Multi-tenant commercial','HOA / Multifamily common areas','School / Campus','Other commercial property'];
 const services = ['Parking lot plowing','Sidewalks & entrances','Fire-exit clearing','Salting / de-icing','Anti-icing pre-treatment','Snow stacking / relocation','Snow hauling'];
@@ -13,17 +14,16 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
   <label class="honeypot" aria-hidden="true">Leave blank<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
 
   <header class="snow-form-intro">
-    <p class="form-kicker">COMMERCIAL SNOW PLAN</p>
-    <h2>Request a snow site walk & written proposal.</h2>
+    <h2>Request a snow site walk and written proposal</h2>
     <p>Tell JSM how the property operates, what must stay accessible, and the contract structure you want reviewed. Preferred dates are requests until JSM confirms them.</p>
   </header>
 
   <section class="snow-step">
-    <div class="step-head"><span>01</span><div><h3>Property</h3><p>Start with the actual commercial site.</p></div></div>
+    <div class="step-head"><div><h3>1. Property</h3><p>Start with the actual commercial site.</p></div></div>
     <div class="field-grid">
       <label>Property type *<select name="facility_type" required><option value="">Select property type</option>{propertyTypes.map(v=><option>{v}</option>)}</select></label>
       <label>Property / building name *<input name="building_name" required maxlength="160" autocomplete="organization" /></label>
-      <label class="span-two">Property address *<input name="building_address" required maxlength="240" autocomplete="street-address" placeholder="Street address and suite, if applicable" /></label>
+      <label class="span-two">Property address *<input name="building_address" required maxlength="240" autocomplete="street-address" placeholder="Street and suite" /></label>
       <label>City and ZIP *<input name="city_zip" required maxlength="100" placeholder="Eagan, MN 55122" /></label>
       <label>Number of locations<select name="number_of_locations"><option>1 location</option><option>2–5 locations</option><option>6–10 locations</option><option>11+ locations</option></select></label>
       <label>Approximate parking capacity<select name="parking_capacity"><option value="">Select if known</option><option>Under 20 spaces</option><option>20–50 spaces</option><option>50–150 spaces</option><option>150–300 spaces</option><option>300+ spaces</option><option>Not sure</option></select></label>
@@ -32,9 +32,9 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
   </section>
 
   <section class="snow-step">
-    <div class="step-head"><span>02</span><div><h3>Operations</h3><p>Show us what has to stay usable.</p></div></div>
+    <div class="step-head"><div><h3>2. Operations</h3><p>Show us what has to stay usable.</p></div></div>
     <div class="field-grid">
-      <label>Typical business hours<input name="business_hours" maxlength="160" placeholder="Example: Mon–Fri, 7 AM–6 PM" /></label>
+      <label>Typical business hours<input name="business_hours" maxlength="160" placeholder="Mon–Fri, 7 AM–6 PM" /></label>
       <label>Preferred open-by time<input name="open_by_time" maxlength="100" placeholder="Example: 6:00 AM" /></label>
       <label>Weekend operation<select name="weekend_operation"><option value="">Select one</option><option>No regular weekend operation</option><option>Saturday</option><option>Sunday</option><option>Saturday and Sunday</option><option>Varies</option></select></label>
       <label>Loading / delivery access<select name="loading_access"><option value="">Select one</option><option>No loading areas</option><option>Loading dock / truck access</option><option>Delivery lane / service entrance</option><option>Multiple loading zones</option></select></label>
@@ -43,7 +43,7 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
   </section>
 
   <section class="snow-step">
-    <div class="step-head"><span>03</span><div><h3>Snow plan</h3><p>Define the contract and surfaces to evaluate.</p></div></div>
+    <div class="step-head"><div><h3>3. Snow plan</h3><p>Define the contract and surfaces to evaluate.</p></div></div>
     <div class="field-grid">
       <label>Contract structure *<select name="frequency" required><option value="">Choose an option</option>{contractTypes.map(v=><option>{v}</option>)}</select></label>
       <label>Preferred trigger depth *<select name="trigger_depth" required><option value="">Choose a trigger</option>{triggers.map(v=><option>{v}</option>)}</select></label>
@@ -53,7 +53,7 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
   </section>
 
   <section class="snow-step" id="snow-rfp">
-    <div class="step-head"><span>04</span><div><h3>Site walk & RFP</h3><p>Give JSM a preferred visit and procurement details.</p></div></div>
+    <div class="step-head"><div><h3>4. Site walk & RFP</h3><p>Give JSM a preferred visit and procurement details.</p></div></div>
     <div class="notice"><strong>Preferred date only.</strong> JSM must confirm availability before the walkthrough is scheduled. Times are Central Time.</div>
     <div class="field-grid">
       <label>Preferred site-walk date<input name="walkthrough_date" type="date" data-future-date /></label>
@@ -63,11 +63,11 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
       <label class="span-two">RFP / scope / site-plan link<input name="document_url" type="url" maxlength="2000" placeholder="https://…" inputmode="url" /><small>Use a secure HTTPS link and grant access to {BUSINESS.email}. Do not make confidential documents public.</small></label>
       <label class="span-two">RFP requirements or site-walk instructions<textarea name="rfp_notes" rows="4" maxlength="5000" placeholder="Paste bid instructions, required pricing format, mandatory site-walk details, insurance/vendor requirements, or a list of files you will send."></textarea></label>
     </div>
-    <div class="email-files"><strong>Need to send attachments?</strong><p>This site does not place client RFPs into public storage. Email PDF/DOCX/XLSX/site-plan attachments separately to <a href={`mailto:${BUSINESS.email}?subject=Commercial%20snow%20RFP%20and%20site%20walk`}>{BUSINESS.email}</a> and include the property name and address.</p></div>
+    <div class="email-files"><strong>Need to send attachments?</strong><p>This site does not place client RFPs into public storage. Email PDF/DOCX/XLSX/site-plan attachments separately to <EmailLink address={BUSINESS.email} subject="Commercial snow RFP and site walk" /> and include the property name and address.</p></div>
   </section>
 
   <section class="snow-step">
-    <div class="step-head"><span>05</span><div><h3>Contact & review</h3><p>Who should JSM contact about the property?</p></div></div>
+    <div class="step-head"><div><h3>5. Contact & review</h3><p>Who should JSM contact about the property?</p></div></div>
     <div class="field-grid">
       <label>Name *<input name="name" required maxlength="120" autocomplete="name" /></label>
       <label>Company / management firm<input name="company" maxlength="160" autocomplete="organization" /></label>
@@ -79,7 +79,7 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
     <label class="check consent"><input type="checkbox" name="contact_permission" value="Contact me about this commercial snow request" required /><span>I agree that JSM may contact me about this commercial snow request. I understand that route capacity, contract availability, trigger terms and the requested walkthrough date must be confirmed by JSM. *</span></label>
   </section>
 
-  <button class="btn btn-primary submit" type="submit">Request My Snow Site Walk & Proposal →</button>
+  <button class="btn btn-primary submit" type="submit">Request My Snow Site Walk</button>
   <p class="reassure">Commercial properties only. No obligation. {BUSINESS.responsePromise}</p>
 </form>
 
@@ -107,6 +107,30 @@ const triggers = ['0 in / zero-tolerance request','1 inch','2 inches','Custom tr
 </script>
 
 <style>
-.snow-form{display:grid;gap:1.2rem;color:var(--navy-raised)}.honeypot{display:none!important}.snow-form-intro{padding:1.25rem;border-radius:1rem;background:linear-gradient(145deg,var(--navy),var(--navy-raised));color:#fff}.form-kicker{margin:0 0 .45rem!important;font-size:.62rem!important;letter-spacing:.14em;color:var(--brand-tint)!important;font-weight:800}.snow-form-intro h2{color:#fff;font-size:1.45rem;margin:.2rem 0 .55rem}.snow-form-intro>p:last-child{color:var(--text-on-dark)!important;font-size:.83rem!important;line-height:1.65;margin:0!important}.snow-step{padding:1.1rem;border:1px solid var(--brand-border);border-radius:1rem;background:#fff;box-shadow:0 8px 24px rgba(var(--navy-rgb), 0.031)}.step-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}.step-head>span{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:.65rem;background:var(--brand-soft);color:var(--brand);font-size:.66rem;font-weight:800}.step-head h3{margin:0;font-size:1rem}.step-head p{margin:.15rem 0 0!important;color:var(--text-soft)!important;font-size:.74rem!important}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.span-two{grid-column:1/-1}label{display:grid;gap:.38rem;font-size:.82rem;font-weight:750;color:var(--navy-raised)}input,select,textarea{width:100%;min-width:0;padding:.78rem .8rem;border:1px solid var(--brand-tint);border-radius:.65rem;background:#fff;color:var(--navy);font:inherit;font-size:.92rem}input:focus,select:focus,textarea:focus{outline:3px solid rgba(var(--brand-rgb), 0.141);outline-offset:1px;border-color:var(--brand)}textarea{resize:vertical}small,.help{font-size:.72rem;color:var(--text-soft);line-height:1.5}fieldset{border:0;padding:0;margin:1rem 0}legend{font-size:.84rem;font-weight:800}.help{margin:.25rem 0 .65rem!important}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.check{display:flex;align-items:flex-start;gap:.55rem;padding:.65rem;border:1px solid var(--brand-border);border-radius:.65rem;background:var(--brand-surface);cursor:pointer;font-weight:600;line-height:1.4}.check:has(input:checked){border-color:var(--text-soft);background:var(--bg-alt)}.check input{width:17px;height:17px;flex:0 0 17px;margin:.08rem 0 0;accent-color:var(--brand)}.consent{margin-top:1rem;background:var(--bg-alt)}.notice{padding:.8rem 1rem;margin-bottom:.9rem;border-left:3px solid var(--brand);border-radius:0 .6rem .6rem 0;background:var(--bg-alt);color:var(--text-soft);font-size:.78rem;line-height:1.55}.email-files{padding:1rem;margin-top:1rem;border:1px dashed var(--brand-light);border-radius:.8rem;background:var(--bg-alt)}.email-files strong{font-size:.84rem}.email-files p{font-size:.76rem!important;line-height:1.6;color:var(--text-soft)!important;margin:.35rem 0 0!important}.email-files a{color:var(--brand-dark);font-weight:800}.submit{width:100%;min-height:54px;background:var(--brand)!important;box-shadow:none!important}.reassure{text-align:center;font-size:.76rem!important;color:var(--text-soft)!important;margin:-.5rem 0 0!important}
-@media(max-width:620px){.field-grid,.service-grid{grid-template-columns:1fr}.span-two{grid-column:auto}.snow-step{padding:.9rem}.snow-form-intro{padding:1rem}.snow-form-intro h2{font-size:1.3rem}}
+  .snow-form { display: grid; gap: 2.25rem; }
+  .honeypot { display: none !important; }
+  .snow-form-intro h2 { font-size: clamp(1.5rem, 2.3vw, 1.9rem); }
+  .snow-form-intro p { margin-top: .75rem; color: var(--text-soft); }
+  .snow-step { padding-top: 1.4rem; border-top: 1px solid var(--navy); }
+  .step-head { margin-bottom: 1.25rem; }
+  .step-head p { margin-top: .2rem; color: var(--text-soft); }
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; align-items: start; }
+  .span-two { grid-column: 1 / -1; }
+  label { display: grid; gap: .4rem; }
+  fieldset { margin: 1.75rem 0; }
+  .help { margin: .25rem 0 .75rem; }
+  .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+  .check { display: flex; align-items: flex-start; gap: .65rem; padding: .55rem 0; font-weight: 400; line-height: 1.45; cursor: pointer; }
+  .consent { margin-top: 1.25rem; }
+  .notice { margin-bottom: 1.5rem; padding: .2rem 0 .2rem 1.15rem; border-left: 3px solid var(--brand); color: var(--text-soft); }
+  .notice strong { color: var(--navy); }
+  .email-files { margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-alt); }
+  .email-files p { margin-top: .35rem; color: var(--text-soft); }
+  .email-files :global(a) { overflow-wrap: anywhere; }
+  .submit { width: 100%; }
+  .reassure { margin: -1.25rem 0 0; color: var(--text-soft); text-align: center; }
+  @media (max-width: 620px) {
+    .field-grid, .service-grid { grid-template-columns: minmax(0, 1fr); }
+    .email-files { padding: 1.1rem; }
+  }
 </style>
