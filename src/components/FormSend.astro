@@ -11,6 +11,7 @@ const { button, note } = Astro.props;
 </div>
 <div class="form-end">
   <button type="submit" class="btn btn-primary">{button}</button>
+  <p class="form-wait" data-wait role="status"></p>
   <p>By sending this, you ask JSM to contact you about your request. {note} {BUSINESS.responsePromise}</p>
   <noscript><p class="note"><strong>This form needs JavaScript, which is off in your browser.</strong> Please call {BUSINESS.phone} or email your request and files to {BUSINESS.email}.</p></noscript>
 </div>

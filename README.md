@@ -52,6 +52,7 @@ Service and industry pages carry customer-facing aliases in copy and structured 
 - Phone-only call and walkthrough bar that steps aside while a form, the page's own walkthrough button or the footer is on screen
 - One request form with first and last name, work email, phone, square feet, schedule and RFP upload, plus a snow version with site-walk questions
 - Spam protection the customer never sees; requests and files arrive in Telegram
+- A confirmation page that says the request was sent and lists what JSM received
 - Facility Care Program for explaining delivery, quality control, and accountability
 - Vendor-transition page for organizations actively replacing an incumbent contractor
 - RFP template, vendor scorecard, cost calculator, and buying guides for procurement-stage visitors

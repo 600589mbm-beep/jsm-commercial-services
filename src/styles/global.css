@@ -366,6 +366,8 @@ fieldset.field { display: block; }
 .form-end .btn { width: 100%; }
 .form-end .btn[aria-disabled='true'] { background: var(--navy-raised); cursor: progress; }
 .form-end p { margin: .9rem 0 0; color: var(--text-soft); font-size: .9375rem; line-height: 1.55; }
+.form-end .form-wait { color: var(--navy); font-weight: 600; }
+.form-end .form-wait:empty { margin: 0; }
 @media (max-width: 560px) {
   .field.wide-phone { grid-column: 1 / -1; }
   .upload { flex-direction: column; align-items: stretch; }

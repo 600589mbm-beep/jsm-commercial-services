@@ -57,7 +57,7 @@ try{
   }
   check('SEO landing page is in core XML sitemap',readFileSync('dist/sitemap-core.xml','utf8').includes('https://jsmcommercialservice.com/commercial-cleaning-twin-cities/'));
   // ---- Request forms
-  const received=[];let answerWith=null;
+  const received=[];let answerWith=null;let hold=null;
   const headers={'Access-Control-Allow-Origin':origin};
   await page.route('**/jsm/start',route=>route.fulfill({json:{ticket:'qa-ticket',bits:8,wait:0},headers}));
   await page.route('**/jsm/request?**',async route=>{
@@ -65,6 +65,7 @@ try{
     const form=await new Response(request.postDataBuffer(),{headers:{'content-type':request.headers()['content-type']}}).formData();
     const solved=createHash('sha256').update(`${searchParams.get('ticket')}:${searchParams.get('answer')}`).digest()[0]===0;
     received.push({form,solved});
+    await hold;
     await route.fulfill({json:answerWith ?? {success:true,missing:[]},headers});
   });
   const field=name=>page.locator(`form[data-request-form] [name="${name}"]`);
@@ -112,7 +113,13 @@ try{
   check('A failed request can be emailed instead, already written',decodeURIComponent(await page.locator('[data-problem-email]').getAttribute('href')).includes('Company or property: QA Only LLC'));
   check('Answers are kept after a failed request',await field('company').inputValue()==='QA Only LLC');
   answerWith=null;received.length=0;
-  await Promise.all([thanked(),send()]);
+  let release;hold=new Promise(resolve=>{release=resolve;});await send();
+  await page.locator('[data-wait]',{hasText:'Please keep this page open'}).waitFor();
+  check('While sending, the customer is asked to keep the page open',await page.locator('form[data-request-form] button[type="submit"]').getAttribute('aria-disabled')==='true');
+  hold=null;release();await thanked();
+  check('Customer is told the request was sent',await page.locator('h1').innerText()==='Your request has been sent.');
+  const receipt=await page.locator('[data-receipt]').innerText();
+  check('Customer sees what was received, files included',['QA Only LLC','Office or janitorial','12,500 sq ft, 3 days a week','QA scope.pdf',customer.email,'(651) 447-8036'].every(answer=>receipt.includes(answer)));
   const {form,solved}=received[0];
   check('Request is sent once and lands on the thank-you page',received.length===1);
   check('Browser solves the receiver’s puzzle',solved);
@@ -121,6 +128,11 @@ try{
   check('Request carries the scope and the RFP file',form.get('scope').includes('QA TEST ONLY') && form.getAll('files').map(file=>file.name).join()==='QA scope.pdf' && form.get('files').size>10);
   check('Request says which page and form it came from',form.get('page')==='/quote/' && form.get('form_type')==='cleaning');
   check('Hidden spam trap stays empty',form.get('_gotcha')==='');
+
+  await page.goto(origin+'/contact/');await complete();await picker.setInputFiles(pdf('QA lost.pdf'));answerWith={success:true,missing:['QA lost.pdf']};await send();
+  const lost=page.locator('.form-problem',{hasText:'QA lost.pdf'});await lost.waitFor();
+  check('A file that got lost is named, with the request still sent',(await lost.innerText()).includes('Your request has been sent, but not every file came through.'));
+  answerWith=null;
 
   const ticked=async route=>{await page.goto(origin+route);return page.locator('.choice input:checked').evaluateAll(inputs=>inputs.map(input=>input.value).join());};
   for(const [route,service] of [['/services/office-cleaning/','Office or janitorial'],['/services/medical-office-cleaning/','Medical or clinic'],['/services/industrial-warehouse-cleaning/','Warehouse'],['/services/floor-care/','Floors or carpet'],['/services/window-cleaning/','Windows'],['/services/day-porter-services/','Day porter'],['/services/disinfection-services/','Disinfection'],['/services/post-construction-cleaning/','Move-out or construction'],['/locations/eagan/office-cleaning/','Office or janitorial'],['/janitorial-contracts/','Office or janitorial'],['/locations/eagan/',''],['/industries/retail-store-cleaning/',''],['/industries/stadium-event-venue-cleaning/','']]) check(`${route} form starts with ${service || 'no service'} ticked`,await ticked(route)===service);
@@ -149,6 +161,7 @@ try{
   check('Cost guide still publishes the office example',(await page.locator('main').innerText()).includes('$1,000–$3,000 per month'));
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:900}});await offline(noJS);const fallback=await noJS.newPage();await fallback.goto(origin+'/quote/');
   check('Without JavaScript the form says to call or email',/needs JavaScript[\s\S]*\(651\) 447-8036[\s\S]*@/.test(await fallback.locator('.form-end').innerText()));await fallback.screenshot({path:'qa-artifacts/quote-no-js-375.png',fullPage:true});
+  await fallback.goto(origin+'/thank-you/');check('Confirmation page shows no receipt until something is sent',await fallback.locator('[data-receipt]').isHidden());
   await noJS.close();
   check('No browser JavaScript errors',pageErrors.length===0);
   await context.close();
