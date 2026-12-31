@@ -22,7 +22,7 @@ export const ARTICLES: Article[] = [
     sections: [
       {
         ps: [
-          'Most Twin Cities businesses pay roughly $0.08–$0.25 per square foot per visit for routine commercial cleaning, which works out to about $400–$900 per month for a small office cleaned 2–3 times a week and $1,000–$3,000 per month for mid-size facilities. Hourly work runs $35–$60 per cleaner-hour, and specialty jobs like floor strip-and-wax are priced separately.',
+          'Most Twin Cities businesses pay roughly $0.08–$0.25 per square foot per month for routine commercial cleaning at two to three visits a week, which works out to about $400–$900 per month for a small office cleaned 2–3 times a week and $1,000–$3,000 per month for mid-size facilities. Hourly work runs $35–$60 per cleaner-hour, and specialty jobs like floor strip-and-wax are priced separately.',
           'Your exact number depends on square footage, frequency, and scope — which is why any company quoting a price before seeing your facility is guessing. Here is how those ranges break down and what moves your quote up or down.',
         ],
       },
@@ -30,7 +30,7 @@ export const ARTICLES: Article[] = [
         h: 'Typical price ranges',
         ps: ['Most commercial cleaning in the Minneapolis–St. Paul metro lands in these bands:'],
         list: [
-          'Per square foot: roughly $0.08–$0.25 per visit for routine janitorial, depending on density of restrooms, kitchens, and traffic',
+          'Per square foot: roughly $0.08–$0.25 per month for routine janitorial at two to three visits a week, depending on density of restrooms, kitchens, and traffic',
           'Hourly: $35–$60 per cleaner-hour for smaller or irregular jobs',
           'Monthly contracts: small offices (under 5,000 sq ft, 2–3 visits/week) often run $400–$900/month; mid-size facilities $1,000–$3,000/month',
           'Specialty work: floor strip-and-wax typically $0.35–$0.80/sq ft; carpet extraction $0.20–$0.35/sq ft; post-construction cleans quoted per project',

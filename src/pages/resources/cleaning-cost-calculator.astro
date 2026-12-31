@@ -23,10 +23,11 @@ import { PILLAR_SLUG } from '../../data/costGuides';
           nothing gated.
         </p>
         <p class="fine">
-          Estimate only, based on typical Twin Cities market ranges ($0.08–$0.25/sq ft per visit
-          for routine cleaning; medical and restaurant typically 20–50% above office rates;
-          machine-scrubbed warehouse floor $0.03–$0.10/sq ft). Your real number depends on
-          restroom density, floor mix, and scope, which is what a free walkthrough establishes.
+          Estimate only, based on the Twin Cities market ranges in our cost guides. A 10,000 sq ft
+          office cleaned three times a week typically runs $1,000–$3,000 a month. Medical offices
+          and restaurants usually run 20–50% higher, and larger buildings pay less per square foot.
+          Your real number depends on restroom density, floor mix, and scope, which is what a free
+          walkthrough establishes.
         </p>
       </div>
 
@@ -87,18 +88,23 @@ import { PILLAR_SLUG } from '../../data/costGuides';
 </style>
 
 <script>
-  // Rates are $/sq ft per visit, sourced from the cost pillar guide's
-  // published market ranges. Frequency shifts within the band (per-visit
-  // rates fall as frequency rises).
-  const RATES: Record<string, [number, number]> = {
-    office: [0.08, 0.25],
-    medical: [0.12, 0.3],
-    retail: [0.08, 0.25],
-    school: [0.1, 0.25],
-    restaurant: [0.12, 0.3],
-    warehouse: [0.03, 0.1],
+  // Each row is an example from the cost guides: what a building of that size pays per
+  // month at three visits a week. To change the estimates, change these numbers and
+  // keep src/data/costGuides.ts and src/data/articles.ts saying the same thing.
+  const GUIDE: Record<string, { sqft: number; monthly: [number, number] }> = {
+    office: { sqft: 10000, monthly: [1000, 3000] },
+    retail: { sqft: 10000, monthly: [1000, 3000] },
+    school: { sqft: 10000, monthly: [1250, 3000] },
+    medical: { sqft: 10000, monthly: [1500, 3600] }, // 20-50% above office
+    restaurant: { sqft: 10000, monthly: [1500, 3600] }, // 20-50% above office
+    warehouse: { sqft: 100000, monthly: [1500, 4000] },
   };
-  const FREQ_ADJ: Record<string, number> = { '1': 1.0, '2': 0.93, '3': 0.85, '5': 0.75, '7': 0.72 };
+  // Monthly cost compared with three visits a week. Each visit costs a little less as visits are added.
+  const FREQUENCY: Record<string, number> = { '1': 0.39, '2': 0.73, '3': 1, '5': 1.47, '7': 1.98 };
+  // Bigger buildings pay less per square foot: twice the size costs about 1.7 times as much.
+  const SIZE_POWER = 0.75;
+  // No visit is shorter than one cleaner-hour, at the guide's hourly range.
+  const HOURLY: [number, number] = [35, 60];
 
   const ADDONS: [string, string, string][] = [
     ['c-floor', 'Floor strip & wax', 'typically $0.35–$0.80/sq ft per cycle, 1–2×/year'],
@@ -106,19 +112,20 @@ import { PILLAR_SLUG } from '../../data/costGuides';
     ['c-window', 'Window cleaning', 'quoted per pane/elevation, monthly or quarterly'],
   ];
 
+  // Rounded so an estimate does not look more exact than it is.
   function money(n: number) {
-    return '$' + (Math.round(n / 10) * 10).toLocaleString('en-US');
+    const step = n < 1000 ? 10 : n < 10000 ? 50 : 500;
+    return '$' + (Math.round(n / step) * step).toLocaleString('en-US');
   }
 
   function update() {
     const type = (document.getElementById('c-type') as HTMLSelectElement).value;
     const sqft = Math.max(500, Number((document.getElementById('c-sqft') as HTMLInputElement).value) || 0);
     const freq = (document.getElementById('c-freq') as HTMLSelectElement).value;
-    const [lo, hi] = RATES[type];
-    const adj = FREQ_ADJ[freq];
+    const example = GUIDE[type];
     const visitsPerMonth = Number(freq) * 4.33;
-    const loMo = sqft * lo * adj * visitsPerMonth;
-    const hiMo = sqft * hi * adj * visitsPerMonth;
+    const scale = (sqft / example.sqft) ** SIZE_POWER * FREQUENCY[freq];
+    const [loMo, hiMo] = example.monthly.map((amount, i) => Math.max(amount * scale, visitsPerMonth * HOURLY[i]));
     const addons = ADDONS.filter(([id]) => (document.getElementById(id) as HTMLInputElement).checked);
     const el = document.getElementById('c-result')!;
     el.innerHTML = `

@@ -31,7 +31,7 @@ export const COST_GUIDES: CostGuide[] = [
     sections: [
       {
         ps: [
-          'Routine commercial cleaning in the Minneapolis–St. Paul market typically runs $0.08–$0.25 per square foot per visit. For a 10,000 sq ft office cleaned three nights a week, that works out to roughly $1,000–$3,000 per month; a small office under 5,000 sq ft on twice-weekly service usually lands between $400 and $900 per month. Hourly work runs $35–$60 per cleaner-hour.',
+          'Routine commercial cleaning in the Minneapolis–St. Paul market typically runs $0.08–$0.25 per square foot per month at two to three visits a week. For a 10,000 sq ft office cleaned three nights a week, that works out to roughly $1,000–$3,000 per month; a small office under 5,000 sq ft on twice-weekly service usually lands between $400 and $900 per month. Hourly work runs $35–$60 per cleaner-hour.',
           'Those are market ranges for the metro, not any one company\'s rate card — every legitimate quote is built from a walkthrough of your specific facility. Here\'s how the math works so you can sanity-check any bid you receive.',
         ],
       },
@@ -89,7 +89,7 @@ export const COST_GUIDES: CostGuide[] = [
     sections: [
       {
         ps: [
-          'Medical office cleaning in the Twin Cities typically prices 20–50% above standard office cleaning — commonly $0.12–$0.30+ per square foot per visit — because protocols, products, and training requirements are stricter. Most clinics need nightly service for patient areas regardless of size.',
+          'Medical office cleaning in the Twin Cities typically prices 20–50% above standard office cleaning — commonly $0.12–$0.30+ per square foot per month at two to three visits a week — because protocols, products, and training requirements are stricter. Most clinics need nightly service for patient areas regardless of size.',
           'The premium isn\'t padding: it pays for EPA hospital-grade disinfectants with proper dwell times, color-coded microfiber to prevent cross-contamination, bloodborne-pathogen-trained staff, and terminal cleaning procedures in exam and procedure rooms.',
         ],
       },
@@ -140,7 +140,7 @@ export const COST_GUIDES: CostGuide[] = [
         list: [
           'Ride-on auto-scrubbing of open warehouse floor: $0.03–$0.10/sq ft per pass',
           'High dusting of racking, beams, and fixtures: project-quoted, driven by lift access and height',
-          'Office/breakroom/restroom areas inside the facility: priced like standard janitorial ($0.08–$0.25/sq ft)',
+          'Office/breakroom/restroom areas inside the facility: priced like standard janitorial ($0.08–$0.25/sq ft per month)',
           'Degreasing and spill response: hourly or per-incident',
         ],
       },
@@ -212,7 +212,7 @@ export const COST_GUIDES: CostGuide[] = [
     sections: [
       {
         ps: [
-          'Schools and daycares in the Twin Cities typically see cleaning quotes of $0.10–$0.25 per square foot per visit, with daily service effectively mandatory during the school year. The cost driver isn\'t square footage so much as disinfection cadence: high-touch and child-contact surfaces need daily attention, and illness-outbreak response needs to be in the contract before you need it.',
+          'Schools and daycares in the Twin Cities typically see cleaning quotes of $0.10–$0.25 per square foot per month at two to three visits a week. Daily service, effectively mandatory during the school year, costs more. The cost driver isn\'t square footage so much as disinfection cadence: high-touch and child-contact surfaces need daily attention, and illness-outbreak response needs to be in the contract before you need it.',
         ],
       },
       {
@@ -252,7 +252,7 @@ export const COST_GUIDES: CostGuide[] = [
     sections: [
       {
         ps: [
-          'Restaurant cleaning in the Twin Cities typically prices at $0.12–$0.30+ per square foot per visit for front-of-house and restroom service — above standard office rates because grease, food soil, and nightly schedules make every visit heavier. Most full-service restaurants need 5–7 nights a week; the quote swings most on whether back-of-house floor care is in scope.',
+          'Restaurant cleaning in the Twin Cities typically prices at $0.12–$0.30+ per square foot per month at two to three visits a week for front-of-house and restroom service — above standard office rates because grease, food soil, and nightly schedules make every visit heavier. Most full-service restaurants need 5–7 nights a week, which raises the monthly total; the quote swings most on whether back-of-house floor care is in scope.',
         ],
       },
       {
